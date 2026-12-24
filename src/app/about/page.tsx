@@ -8,31 +8,37 @@ import { useAtelier } from "@/context/AtelierContext";
 
 const ETHICS_POINTS = [
   {
-    title: { en: "Never Guarantee Approval", ar: "لا وعود بموافقة مضمونة" },
+    title: { en: "No Guaranteed Approvals", ar: "من غير وعود بالموافقة" },
     body: {
-      en: "Final underwriting decisions belong strictly to licensed Egyptian lending banks. Our promise is preparation quality, not false assurances.",
-      ar: "القرار الائتماني النهائي يخص البنوك المصرية المرخصة وحدها. وعدنا هو جودة الملف والمتابعة وليس الوعود المضللة.",
+      en: "The final financing decision belongs exclusively to the lending bank. Our responsibility is to help you prepare and submit your application professionally.",
+      ar: "قرار الموافقة النهائي على التمويل من اختصاص البنك المموّل فقط. دورنا إننا نساعدك تجهّز وتقدّم ملفك بشكل احترافي.",
     },
   },
   {
-    title: { en: "Written Upfront Fee Scope", ar: "نطاق أتعاب مكتوب مسبقاً" },
+    title: { en: "Clear Written Fee Terms", ar: "شروط أتعاب واضحة ومكتوبة" },
     body: {
-      en: "Before file assembly begins, every client receives clear written success-based terms separated from bank interest and charges.",
-      ar: "قبل البدء في تجهيز الملف، يحصل العميل على شروط أتعاب تيسير واضحة ومكتوبة ومفصولة تماماً عن مصاريف البنك.",
+      en: "Before file preparation begins, we explain our service scope and applicable success-based fee terms in writing, separately from bank interest and charges.",
+      ar: "قبل ما نبدأ تجهيز ملفك، بنوضح نطاق الخدمة وشروط الأتعاب المرتبطة بنجاحها كتابةً، بشكل منفصل عن فوائد البنك ورسومه.",
     },
   },
   {
-    title: { en: "Zero Sensitive Credentials Online", ar: "حماية كاملة لخصوصية البيانات" },
+    title: {
+      en: "Protecting Your Sensitive Information",
+      ar: "حماية بياناتك الحساسة",
+    },
     body: {
-      en: "We never collect National ID numbers, PINs, or online banking logins through website forms.",
-      ar: "لا نطلب أبداً أرقام بطاقة قومية أو حسابات بنكية أو كلمات مرور عبر نماذج الموقع.",
+      en: "We do not request National ID numbers, banking PINs or online banking login credentials through website forms.",
+      ar: "مش بنطلب رقم بطاقتك الشخصية أو الرقم السري لحسابك البنكي أو بيانات تسجيل الدخول للخدمات البنكية من خلال نماذج الموقع.",
     },
   },
   {
-    title: { en: "Independent Multi-Bank Perspective", ar: "رؤية مستقلة متعددة البنوك" },
+    title: {
+      en: "Independent Bank Program Matching",
+      ar: "تقييم مستقل للبرامج البنكية",
+    },
     body: {
-      en: "We evaluate bank criteria objectively around your cash flow, tenure, and documentation — never forcing a mismatched loan.",
-      ar: "نقارن متطلبات البنوك بموضوعية وفق تدفقاتك النقدية ومستنداتك دون توجيه قسري لبرنامج غير ملائم.",
+      en: "We assess relevant bank requirements against your income, cash flow, repayment capacity and documentation to help identify suitable financing options.",
+      ar: "بنراجع شروط البرامج البنكية المناسبة لدخلك وتدفقاتك النقدية وقدرتك على السداد والمستندات المتاحة، عشان نساعدك تحدد خيارات التمويل المناسبة لحالتك.",
     },
   },
 ];
@@ -47,20 +53,22 @@ export default function AboutPage() {
         <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
             <div className="lg:col-span-6">
-              <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#D8B159]">
-                {lang === "ar" ? "عن ماني ميكرز مصر · القاهرة" : "ABOUT MONEY MAKERS EGYPT · CAIRO"}
+              <p className="text-xs font-bold tracking-[0.14em] text-[#D8B159]">
+                {lang === "ar"
+                  ? "عن Money Makers Egypt | القاهرة"
+                  : "ABOUT MONEY MAKERS EGYPT · CAIRO"}
               </p>
-              <h1 className="mt-4 text-4xl font-bold leading-[1.06] tracking-[-0.025em] text-[#F5F1E6] sm:text-6xl">
+              <h1 className="mt-4 text-4xl font-bold leading-[1.1] tracking-[-0.025em] text-[#F5F1E6] sm:text-6xl">
                 {lang === "ar" ? (
                   <>
-                    <span>دعم حقيقي</span>{" "}
-                    <span className="font-serif block text-[#D8B159]">لأهداف حقيقية.</span>
+                    <span>بنخلي خطوات التمويل البنكي</span>{" "}
+                    <span className="block text-[#D8B159]">أوضح وأسهل</span>
                   </>
                 ) : (
                   <>
-                    <span>Real Guidance.</span>{" "}
+                    <span>Making Bank Financing</span>{" "}
                     <span className="font-serif italic block font-semibold text-[#D8B159]">
-                      Real People. Real Progress.
+                      Easier to Navigate
                     </span>
                   </>
                 )}
@@ -68,17 +76,17 @@ export default function AboutPage() {
 
               <p className="mt-5 text-sm leading-relaxed text-[#F5F1E6]/82 sm:text-base">
                 {lang === "ar"
-                  ? "وُلدت ماني ميكرز مصر في القاهرة لسد فجوة حقيقية في سوق التمويل: بين تعقيد إجراءات البنوك من جهة، والوعود العشوائية غير المهنية على وسائل التواصل من جهة أخرى. نحن نوفر هيكلًا مؤسسياً واضحاً بروح إنسانية قريبة من العميل للأفراد والشركات على حد سواء."
-                  : "Money Makers Egypt was founded in Cairo to bridge a real gap: between formal banking underwriting complexity on one side, and informal social-media loan brokerage on the other. We unite institutional-grade documentation structure with approachable human Cairo guidance for both individuals and companies."}
+                  ? "بدأت Money Makers في القاهرة بهدف تسهيل إجراءات التمويل البنكي وتوضيحها للعملاء. بنجمع بين الخبرة في تجهيز ملفات التمويل والتواصل المباشر مع كل عميل، عشان نساعد الأفراد والشركات يفهموا خياراتهم ويجهزوا مستنداتهم ويتعاملوا مع متطلبات البنوك بشكل أوضح."
+                  : "Founded in Cairo, Money Makers was established to make the bank financing process clearer and more accessible. We combine professional application preparation with personalized guidance, helping individuals and businesses understand their options, organize their documents and navigate bank requirements."}
               </p>
 
               <div className="mt-7 flex flex-wrap gap-2.5 text-xs font-semibold">
                 {[
-                  { en: "Trustworthy", ar: "موثوق" },
-                  { en: "Professional", ar: "احترافي" },
-                  { en: "Transparent", ar: "شفاف" },
-                  { en: "Approachable", ar: "قريب من العميل" },
-                  { en: "Reliable", ar: "يمكن الاعتماد عليه" },
+                  { en: "Trustworthy", ar: "الثقة" },
+                  { en: "Professional", ar: "الاحترافية" },
+                  { en: "Transparent", ar: "الشفافية" },
+                  { en: "Approachable", ar: "سهولة التواصل" },
+                  { en: "Reliable", ar: "الاعتمادية" },
                 ].map((attr, idx) => (
                   <span
                     key={idx}
@@ -137,15 +145,17 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Sunlit Warm Cairo Travertine: 5 Core Pillars */}
+      {/* Sunlit Warm Cairo Travertine: 5 Core Values */}
       <section className="atelier-travertine-surface py-20 text-[#0B0A08] sm:py-28">
         <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
-            <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#544117]">
-              {lang === "ar" ? "الركائز الخمس لمنهجيتنا" : "FIVE CORE PILLARS"}
+            <p className="text-xs font-bold tracking-[0.14em] text-[#544117]">
+              {lang === "ar" ? "قيمنا الخمس" : "OUR FIVE CORE VALUES"}
             </p>
             <h2 className="mt-3 text-3xl font-bold text-[#0B0A08] sm:text-5xl">
-              {lang === "ar" ? "كيف نبني الثقة في كل ملف" : "Principles Behind Every Dossier"}
+              {lang === "ar"
+                ? "المبادئ اللي بنعتمد عليها في شغلنا"
+                : "The Principles That Guide Our Work"}
             </h2>
           </div>
 
@@ -156,9 +166,11 @@ export default function AboutPage() {
                 className="rounded-2xl border border-[#544117]/20 bg-[#F4EFE6] p-6 shadow-[0_12px_30px_rgba(6,6,5,0.05)]"
               >
                 <span className="font-serif italic text-3xl font-semibold text-[#544117]">
-                  {pillar.index}
+                  {lang === "ar" ? pillar.arIndex : pillar.index}
                 </span>
-                <h3 className="mt-4 text-lg font-bold text-[#0B0A08]">{pillar.title[lang]}</h3>
+                <h3 className="mt-4 text-lg font-bold text-[#0B0A08]">
+                  {pillar.title[lang]}
+                </h3>
                 <p className="mt-2.5 text-xs leading-relaxed text-[#403314]">
                   {pillar.body[lang]}
                 </p>
@@ -166,7 +178,7 @@ export default function AboutPage() {
             ))}
           </div>
 
-          {/* Leadership Desk: Mahmoud Mansour */}
+          {/* Executive Leadership: Mahmoud Mansour */}
           <div className="mt-14 overflow-hidden rounded-[28px] border border-[#544117]/25 bg-[#0D0C09] text-[#F5F1E6] shadow-[0_24px_65px_rgba(6,6,5,0.18)]">
             <div className="grid grid-cols-1 lg:grid-cols-12">
               <div className="relative min-h-[260px] lg:col-span-5 lg:min-h-[340px]">
@@ -185,21 +197,21 @@ export default function AboutPage() {
 
               <div className="flex flex-col justify-between p-6 sm:p-10 lg:col-span-7">
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#D8B159]">
-                    {lang === "ar" ? "مكتب القيادة التنفيذية" : "EXECUTIVE LEADERSHIP DESK"}
+                  <p className="text-xs font-bold tracking-[0.14em] text-[#D8B159]">
+                    {lang === "ar" ? "الإدارة التنفيذية" : "EXECUTIVE LEADERSHIP"}
                   </p>
                   <h3 className="mt-3 text-2xl font-bold text-[#F5F1E6] sm:text-4xl">
                     {lang === "ar" ? "محمود منصور" : "Mahmoud Mansour"}
                   </h3>
                   <p className="mt-1 text-sm font-medium text-[#E6D3A3]">
                     {lang === "ar"
-                      ? "القيادة التنفيذية وهيكلة التمويل المؤسسي · القاهرة"
+                      ? "الإدارة التنفيذية وهيكلة التمويل للشركات | القاهرة"
                       : "Executive Leadership & Corporate Structuring · Cairo"}
                   </p>
                   <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#F5F1E6]/80">
                     {lang === "ar"
-                      ? "يشرف على هيكلة الملفات الائتمانية للشركات الكبرى والمشروعات المتوسطة، وتطوير معايير الشفافية وجودة الملفات المقدمة للبنوك المصرية."
-                      : "Overseeing corporate credit architecture, institutional banking relationships, and Cairo file-quality standards across B2B and high-value B2C mandates."}
+                      ? "يشرف على تجهيز ملفات التمويل للشركات وإدارة العلاقات مع البنوك ومراجعة معايير جودة المستندات، سواء لطلبات الشركات أو طلبات التمويل الفردية ذات القيمة الكبيرة."
+                      : "Oversees corporate financing application preparation, banking relationships and documentation quality standards for businesses and high-value individual financing applications."}
                   </p>
                 </div>
 
@@ -224,25 +236,27 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Imperial Obsidian-Bronze Velvet: Ethics Charter */}
+      {/* Imperial Obsidian-Bronze Velvet: Our Professional Standards */}
       <section className="atelier-velvet-surface py-20 sm:py-28">
         <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#D8B159]">
-                {lang === "ar" ? "ميثاق النزاهة والشفافية" : "CAIRO ETHICS CHARTER"}
+              <p className="text-xs font-bold tracking-[0.14em] text-[#D8B159]">
+                {lang === "ar" ? "معاييرنا المهنية" : "OUR PROFESSIONAL STANDARDS"}
               </p>
               <h2 className="mt-3 text-3xl font-bold text-[#F5F1E6] sm:text-5xl">
-                {lang === "ar" ? "قواعد لا نتنازل عنها" : "Standards We Never Compromise"}
+                {lang === "ar"
+                  ? "مبادئ ثابتة في كل تعاملاتنا"
+                  : "The Standards We Stand By"}
               </h2>
             </div>
 
             <button
               type="button"
               onClick={() => openCallbackModal()}
-              className="inline-flex items-center gap-2 rounded-full bg-[#D8B159] px-6 py-3 text-sm font-bold text-[#060605] transition-colors hover:bg-[#E6D3A3]"
+              className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#D8B159] px-6 py-3 text-sm font-bold text-[#060605] transition-colors hover:bg-[#E6D3A3]"
             >
-              <span>{lang === "ar" ? "تحدث مع فريق القاهرة" : "Connect With Our Team"}</span>
+              <span>{lang === "ar" ? "تواصل مع فريقنا" : "Contact Our Team"}</span>
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </button>
           </div>

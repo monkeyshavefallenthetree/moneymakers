@@ -3,8 +3,48 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import { CheckCircle2, Lock, Mail, MapPin, Send, ShieldCheck } from "lucide-react";
-import { SITE_EMAILS, SPECIALTIES } from "@/data/atelierData";
+import { SPECIALTIES, type DeskContact } from "@/data/atelierData";
 import { useAtelier } from "@/context/AtelierContext";
+
+const CONTACT_DEPARTMENTS: DeskContact[] = [
+  {
+    id: "general",
+    role: {
+      en: "Client Advisory & Application Support",
+      ar: "استشارات العملاء ودعم طلبات التمويل",
+    },
+    email: "info@moneymakerseg.com",
+    scope: {
+      en: "For individual and business financing inquiries, initial application reviews and information about our service terms.",
+      ar: "للاستفسار عن التمويل للأفراد والشركات، والمراجعة المبدئية للطلبات، ومعرفة شروط التعامل مع الشركة.",
+    },
+  },
+  {
+    id: "leadership",
+    role: {
+      en: "Executive & Corporate Financing",
+      ar: "الإدارة التنفيذية وتمويل الشركات",
+    },
+    person: { en: "Mahmoud Mansour", ar: "محمود منصور" },
+    email: "m.mansour@moneymakerseg.com",
+    scope: {
+      en: "For corporate financing inquiries, institutional partnerships and executive-level support.",
+      ar: "للاستفسارات الخاصة بتمويل الشركات والشراكات المؤسسية والتواصل مع الإدارة التنفيذية.",
+    },
+  },
+  {
+    id: "careers",
+    role: {
+      en: "Careers",
+      ar: "الوظائف",
+    },
+    email: "hr@moneymakerseg.com",
+    scope: {
+      en: "For career inquiries in credit analysis, banking relations and financing application coordination.",
+      ar: "للاستفسار عن فرص العمل في مجالات التحليل الائتماني والعلاقات البنكية وتنسيق طلبات التمويل.",
+    },
+  },
+];
 
 export default function ContactPage() {
   const { lang } = useAtelier();
@@ -40,28 +80,30 @@ export default function ContactPage() {
         <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
           {/* Header */}
           <div className="max-w-3xl">
-            <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#D8B159]">
-              {lang === "ar" ? "تواصل مع مكتب القاهرة" : "CAIRO ADVISORY CONTACT DESK"}
+            <p className="text-xs font-bold tracking-[0.14em] text-[#D8B159]">
+              {lang === "ar"
+                ? "تواصل مع Money Makers | القاهرة"
+                : "CONTACT MONEY MAKERS · CAIRO"}
             </p>
-            <h1 className="mt-4 text-4xl font-bold leading-[1.06] tracking-[-0.025em] text-[#F5F1E6] sm:text-6xl">
+            <h1 className="mt-4 text-4xl font-bold leading-[1.1] tracking-[-0.025em] text-[#F5F1E6] sm:text-6xl">
               {lang === "ar" ? (
                 <>
-                  <span>ابدأ محادثة واضحة</span>{" "}
-                  <span className="font-serif text-[#D8B159]">حول ملفك التمويلي</span>
+                  <span>خلينا نتكلم</span>{" "}
+                  <span className="text-[#D8B159]">عن احتياجك للتمويل</span>
                 </>
               ) : (
                 <>
-                  <span>Begin Your</span>{" "}
+                  <span>Let&apos;s Discuss</span>{" "}
                   <span className="font-serif italic font-semibold text-[#D8B159]">
-                    Cairo Consultation
+                    Your Financing Needs
                   </span>
                 </>
               )}
             </h1>
             <p className="mt-4 text-sm leading-relaxed text-[#F5F1E6]/80 sm:text-base">
               {lang === "ar"
-                ? "شارك بيانات التواصل الأساسية فقط لتنسيق مكالمة فحص الأهلية ونطاق الأتعاب المكتوب — لا نطلب أي أرقام هوية أو بيانات بنكية عبر الإنترنت."
-                : "Share basic contact details only so our Cairo specialists can schedule your eligibility diagnostic — zero National ID numbers or bank account credentials collected online."}
+                ? "سجل بيانات التواصل الأساسية، وفريقنا هيتواصل معاك لتنسيق استشارة مبدئية وفهم احتياجك للتمويل. مش بنطلب رقم بطاقتك الشخصية أو بيانات حسابك البنكي من خلال نماذج الموقع."
+                : "Share your basic contact details so our team can arrange an initial consultation and review your financing needs. We do not request National ID numbers or bank account credentials through our website forms."}
             </p>
           </div>
 
@@ -338,17 +380,19 @@ export default function ContactPage() {
                     <span>{lang === "ar" ? "القاهرة الكبرى، مصر" : "Greater Cairo, Egypt"}</span>
                   </span>
                   <span className="text-[#F5F1E6]/75">
-                    {lang === "ar" ? "الأحد – الخميس" : "Sun – Thu · Cairo"}
+                    {lang === "ar"
+                      ? "الأحد – الخميس | القاهرة"
+                      : "Sunday – Thursday · Cairo"}
                   </span>
                 </div>
               </div>
 
-              {SITE_EMAILS.map((desk) => (
+              {CONTACT_DEPARTMENTS.map((desk) => (
                 <div
                   key={desk.id}
                   className="rounded-[24px] border border-[#D8B159]/24 bg-[#0D0C09] p-5 transition-colors hover:border-[#D8B159]/55"
                 >
-                  <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#D8B159]">
+                  <p className="text-xs font-bold tracking-[0.06em] text-[#D8B159]">
                     {desk.role[lang]}
                   </p>
                   {desk.person && (
@@ -373,8 +417,8 @@ export default function ContactPage() {
                   <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#D8B159]" aria-hidden="true" />
                   <span>
                     {lang === "ar"
-                      ? "تُناقش تفاصيل المستندات السرية حصراً خلال الجلسات المباشرة المنظمة — لا تُرسل أبداً عبر نماذج عامة."
-                      : "Confidential supporting records are reviewed only during structured consultations — never uploaded to public web forms."}
+                      ? "بنراجع مستنداتك السرية خلال الاستشارات المخصصة، ومش بنطلب منك ترفعها على نماذج الموقع العامة."
+                      : "Your confidential supporting documents are reviewed during dedicated consultations, not through public website forms."}
                   </span>
                 </div>
               </div>

@@ -20,38 +20,66 @@ export interface ChecklistProfile {
 export const FOUR_STEPS = [
   {
     num: "01",
-    title: { en: "Consult & Scope", ar: "الاستشارة وفهم احتياجك" },
-    short: { en: "Goal · Criteria · Written Fee Terms", ar: "الهدف · المعايير · وضوح الرسوم" },
+    arNum: "٠١",
+    title: {
+      en: "Consultation & Service Scope",
+      ar: "الاستشارة وتحديد نطاق الخدمة",
+    },
+    short: {
+      en: "Goal · Eligibility Criteria · Written Fee Terms",
+      ar: "الهدف · شروط الأهلية · شروط الأتعاب كتابةً",
+    },
     detail: {
-      en: "Clarify your B2C or B2B goal, realistic Egyptian bank criteria, and our transparent success-based fee terms before starting.",
-      ar: "تحديد هدف التمويل للأفراد أو الشركات، ومعايير البنوك الواقعية، وتوضيح شروط رسوم التسهيل القائمة على الإنجاز كتابةً قبل البدء.",
+      en: "We discuss your personal or business financing needs, relevant bank requirements and applicable service fee terms before you begin.",
+      ar: "بنفهم احتياجك للتمويل سواء ليك أو لشركتك، وبنوضح شروط البنك والأتعاب المطبقة قبل بدء التعامل.",
     },
   },
   {
     num: "02",
-    title: { en: "Research & Organize File", ar: "البحث وتجهيز وتنظيم الملف" },
-    short: { en: "Audit · Resolve Gaps · Bank-Ready", ar: "فحص · سد النواقص · ملف جاهز" },
+    arNum: "٠٢",
+    title: {
+      en: "Research & File Preparation",
+      ar: "البحث وتجهيز الملف",
+    },
+    short: {
+      en: "Review · Complete Documents · Prepare for Submission",
+      ar: "المراجعة · استكمال المستندات · التجهيز للتقديم",
+    },
     detail: {
-      en: "Audit document completeness, fix income or financial statement gaps, and assemble a clean underwriting-ready dossier.",
-      ar: "مراجعة اكتمال المستندات، ومعالجة أي ثغرات في إثبات الدخل أو القوائم المالية، وتجهيز ملف ائتماني منظم للبنك.",
+      en: "We review your documents, identify missing income or financial records and organize your application for bank assessment.",
+      ar: "بنراجع أوراقك ونحدد مستندات الدخل أو البيانات المالية الناقصة وننظم ملفك لدراسة البنك.",
     },
   },
   {
     num: "03",
-    title: { en: "Submit & Process", ar: "التقديم والمتابعة الإجرائية" },
-    short: { en: "Channel Alignment · Clean Filing", ar: "اختيار القناة · تقديم منضبط" },
+    arNum: "٠٣",
+    title: {
+      en: "Application Submission",
+      ar: "تقديم طلب التمويل",
+    },
+    short: {
+      en: "Bank Program Matching · Coordinated Submission",
+      ar: "تحديد البرنامج البنكي · تنسيق التقديم",
+    },
     detail: {
-      en: "Align your profile with suitable Egyptian banking channels and submit the complete file cleanly without blind rejections.",
-      ar: "مواءمة ملفك مع القنوات البنكية المصرية المناسبة وتقديم ملف مكتمل بدقة لتجنب الرفض العشوائي أو التأخير.",
+      en: "We identify suitable bank programs and help coordinate submission of your completed application.",
+      ar: "بنحدد البرامج البنكية المناسبة لحالتك وبنساعدك في تنسيق تقديم الملف بعد استكماله.",
     },
   },
   {
     num: "04",
-    title: { en: "Follow-Up to Decision", ar: "المتابعة حتى قرار البنك" },
-    short: { en: "Extra Docs · Bank Credit Decision", ar: "استيفاء الطلبات · قرار البنك" },
+    arNum: "٠٤",
+    title: {
+      en: "Follow-Up & Bank Decision",
+      ar: "المتابعة لحد قرار البنك",
+    },
+    short: {
+      en: "Additional Documents · Final Bank Decision",
+      ar: "المستندات الإضافية · القرار النهائي للبنك",
+    },
     detail: {
-      en: "Track underwriting progress, coordinate supplemental bank requests, and support through the bank's independent decision.",
-      ar: "متابعة مراحل الدراسة الائتمانية وتنسيق أي مستندات إضافية يطلبها البنك حتى صدور القرار الائتماني المستقل من البنك.",
+      en: "We follow up on your application, coordinate additional bank requirements and keep you informed until the bank communicates its decision.",
+      ar: "بنتابع تطورات طلبك وننسق استكمال متطلبات البنك ونطلعك على المستجدات لحد صدور القرار.",
     },
   },
 ];
@@ -63,11 +91,55 @@ export const CHECKLIST_PROFILES: ChecklistProfile[] = [
     sector: "b2c",
     label: { en: "Salaried Employee", ar: "موظف بدخل ثابت" },
     docs: [
-      { id: "id", label: { en: "Valid National ID", ar: "بطاقة الرقم القومي سارية" }, why: { en: "Mandatory identity & i-Score check.", ar: "أساسية للتحقق من الهوية والاستعلام الائتماني." } },
-      { id: "hr", label: { en: "Recent HR / Salary Certificate (< 30 days)", ar: "مفردات مرتب حديثة (أقل من 30 يوم)" }, why: { en: "Confirms net monthly income & tenure.", ar: "تثبت صافي الدخل الشهري ومدة الخدمة." } },
-      { id: "bank", label: { en: "3–6 Month Bank Statement", ar: "كشف حساب بنكي 3–6 أشهر" }, why: { en: "Verifies salary credits & cash flow.", ar: "يؤكد انتظام تحويل الراتب والحركة البنكية." } },
-      { id: "util", label: { en: "Recent Utility Bill", ar: "إيصال مرافق حديث" }, why: { en: "Verifies residential address for field check.", ar: "يثبت محل الإقامة للاستعلام الميداني." } },
-      { id: "oblig", label: { en: "Existing Installments Summary (if any)", ar: "بيان الأقساط القائمة إن وجدت" }, why: { en: "Ensures accurate CBE 50% DBR check.", ar: "لضبط حساب نسبة عبء الدين 50% بدقة." } },
+      {
+        id: "id",
+        label: { en: "Valid National ID", ar: "بطاقة رقم قومي سارية" },
+        why: {
+          en: "Required for identity verification and applicable credit checks.",
+          ar: "للتحقق من الهوية وإجراء الاستعلامات الائتمانية المطلوبة.",
+        },
+      },
+      {
+        id: "hr",
+        label: {
+          en: "Recent HR / Salary Certificate (less than 30 days old, where required)",
+          ar: "خطاب HR أو شهادة مرتب حديثة (أقل من ٣٠ يوم عند اشتراطها)",
+        },
+        why: {
+          en: "Confirms income and employment duration.",
+          ar: "لإثبات الدخل ومدة العمل.",
+        },
+      },
+      {
+        id: "bank",
+        label: {
+          en: "Bank Statements (3–6 months, depending on the program)",
+          ar: "كشف حساب بنكي من ٣ إلى ٦ شهور، حسب البرنامج",
+        },
+        why: {
+          en: "Help verify income deposits and cash flow.",
+          ar: "للتحقق من تحويلات الدخل والتدفقات النقدية.",
+        },
+      },
+      {
+        id: "util",
+        label: { en: "Recent Utility Bill", ar: "إيصال مرافق حديث" },
+        why: {
+          en: "Supports residential address verification.",
+          ar: "للمساعدة في إثبات عنوان السكن.",
+        },
+      },
+      {
+        id: "oblig",
+        label: {
+          en: "Existing Installments Summary (if applicable)",
+          ar: "بيان بالأقساط الحالية، إن وجدت",
+        },
+        why: {
+          en: "Helps assess your debt burden ratio (DBR) against applicable bank limits.",
+          ar: "لتقييم نسبة عبء الدين وفقًا للحدود المطبقة لدى البنك.",
+        },
+      },
     ],
   },
   {
@@ -145,79 +217,149 @@ export const CHECKLIST_PROFILES: ChecklistProfile[] = [
 export const FIVE_THINGS_TO_KNOW = [
   {
     num: "01",
-    title: { en: "Check Eligibility First", ar: "افهم معايير الأهلية أولاً" },
-    desc: { en: "Banks weigh income stability, tenure, and i-Score before reviewing amounts.", ar: "البنوك تقيم استقرار الدخل ومدة العمل وآي سكور قبل تحديد قيمة التمويل." },
+    arNum: "٠١",
+    title: { en: "Check Your Eligibility", ar: "اعرف شروط الأهلية" },
+    desc: {
+      en: "Banks consider income stability, employment duration and credit history alongside other requirements.",
+      ar: "البنك بيراجع استقرار دخلك ومدة عملك وتاريخك الائتماني، بالإضافة لمتطلبات تانية.",
+    },
   },
   {
     num: "02",
-    title: { en: "Understand Total Costs", ar: "احسب التكلفة الإجمالية" },
-    desc: { en: "Compare principal, reducing interest, bank fees, and facilitation fees clearly.", ar: "قارن بين أصل القرض وإجمالي الفوائد والمصاريف الإدارية ورسوم التسهيل." },
+    arNum: "٠٢",
+    title: { en: "Understand the Total Cost", ar: "افهم التكلفة الإجمالية" },
+    desc: {
+      en: "Review the financing amount, interest calculation, bank charges and facilitation fees.",
+      ar: "راجع مبلغ التمويل وطريقة حساب الفائدة ورسوم البنك وأتعاب تسهيل الإجراءات.",
+    },
   },
   {
     num: "03",
-    title: { en: "Prepare Complete Docs", ar: "جهّز الأوراق كاملة مسبقاً" },
-    desc: { en: "Fresh, consistent proofs eliminate weeks of avoidable branch bounces.", ar: "المستندات الحديثة والمنظمة تمنع أسابيع من التأخير والذهاب والإياب للفروع." },
+    arNum: "٠٣",
+    title: { en: "Prepare Your Documents", ar: "جهّز مستنداتك" },
+    desc: {
+      en: "Current, consistent documents can help reduce avoidable delays.",
+      ar: "الأوراق الحديثة والمتطابقة ممكن تساعد في تقليل التأخير.",
+    },
   },
   {
     num: "04",
-    title: { en: "Know Repayment Terms", ar: "راجع شروط السداد بوضوح" },
-    desc: { en: "Inspect tenor, monthly cash-flow comfort, and early-settlement terms.", ar: "راجع مدة القرض وتأثير القسط الشهري وشروط السداد المعجل قبل التوقيع." },
+    arNum: "٠٤",
+    title: { en: "Review Repayment Terms", ar: "راجع شروط السداد" },
+    desc: {
+      en: "Consider the repayment period, monthly installments and early settlement conditions.",
+      ar: "خد في اعتبارك مدة السداد والقسط الشهري وشروط السداد المبكر.",
+    },
   },
   {
     num: "05",
-    title: { en: "Match the Right Product", ar: "اختر المنتج التمويلي الصحيح" },
-    desc: { en: "Match working capital, machinery, mortgage, or personal loans to the real goal.", ar: "طابق نوع القرض (رأس مال عامل، معدات، عقاري، شخصي) مع الهدف الفعلي." },
+    arNum: "٠٥",
+    title: { en: "Choose Financing That Fits Your Goal", ar: "اختار نوع التمويل المناسب" },
+    desc: {
+      en: "Match the financing type to your actual need, whether personal, property, machinery or working capital.",
+      ar: "حدد نوع التمويل حسب احتياجك الفعلي، سواء تمويل شخصي أو عقاري أو معدات أو رأس مال عامل.",
+    },
   },
 ];
 
 export const FIVE_COMMON_MISTAKES = [
   {
     num: "01",
-    title: { en: "Missing Documents", ar: "تقديم ملف ناقص المستندات" },
-    desc: { en: "Incomplete files stall inside bank underwriting queues.", ar: "الأوراق الناقصة توقف الملف أو تعيده من لجان الدراسة الائتمانية." },
+    arNum: "٠١",
+    title: { en: "Submitting Incomplete Documents", ar: "تقديم ملف ناقص" },
+    desc: {
+      en: "Missing documents can delay bank assessment.",
+      ar: "المستندات الناقصة ممكن تأخر دراسة الطلب.",
+    },
   },
   {
     num: "02",
-    title: { en: "Unclear Financial Records", ar: "سجلات مالية غير واضحة" },
-    desc: { en: "Outdated commercial registers or unverified income weaken bank confidence.", ar: "السجل التجاري المنتهي أو كشوف الحساب غير المنتظمة تضعف تقييم البنك." },
+    arNum: "٠٢",
+    title: { en: "Providing Unclear Financial Records", ar: "تقديم بيانات مالية غير واضحة" },
+    desc: {
+      en: "Outdated business records or insufficient income evidence can complicate eligibility review.",
+      ar: "المستندات التجارية غير المحدثة أو عدم كفاية إثبات الدخل ممكن يصعّب تقييم الأهلية.",
+    },
   },
   {
     num: "03",
-    title: { en: "Ignoring Repayment Capacity", ar: "تجاهل نسبة عبء الدين" },
-    desc: { en: "Stretching monthly obligations past safe CBE DBR thresholds strains cash flow.", ar: "تجاوز نسبة عبء الدين المقررة يضغط على سيولتك الشهرية ويرفع فرص الرفض." },
+    arNum: "٠٣",
+    title: { en: "Overlooking Repayment Capacity", ar: "تجاهل قدرتك على السداد" },
+    desc: {
+      en: "Consider your existing obligations and monthly cash flow before taking on additional debt.",
+      ar: "راجع التزاماتك الحالية والسيولة الشهرية قبل ما تضيف التزام جديد.",
+    },
   },
   {
     num: "04",
-    title: { en: "Choosing the Wrong Loan", ar: "اختيار نوع قرض غير مناسب" },
-    desc: { en: "Using short-term personal credit for long-term business machinery creates squeeze.", ar: "استخدام قرض شخصي قصير الأجل لتمويل معدات مصنع يخلق أزمة تدفقات نقدية." },
+    arNum: "٠٤",
+    title: { en: "Choosing an Unsuitable Financing Product", ar: "اختيار نوع تمويل غير مناسب" },
+    desc: {
+      en: "Short-term financing may not suit long-term investments such as machinery.",
+      ar: "التمويل قصير الأجل ممكن ما يناسبش استثمار طويل الأجل زي شراء الماكينات.",
+    },
   },
   {
     num: "05",
-    title: { en: "Applying Blindly Without Guidance", ar: "التقديم العشوائي لعدة بنوك" },
-    desc: { en: "Shotgun applications leave unnecessary inquiries without fixing root file gaps.", ar: "التقديم غير المدروس يراكم استعلامات ورفضاً يمكن تفاديه بالتجهيز الصحيح." },
+    arNum: "٠٥",
+    title: { en: "Applying Without Checking Requirements", ar: "التقديم من غير مراجعة الشروط" },
+    desc: {
+      en: "Multiple applications without addressing documentation gaps may lead to unnecessary credit inquiries.",
+      ar: "تقديم طلبات متعددة من غير استكمال الأوراق ممكن يؤدي لاستعلامات ائتمانية غير ضرورية.",
+    },
   },
 ];
 
 export const FIVE_MYTHS_VS_REALITY = [
   {
-    myth: { en: "Having a regular salary guarantees bank approval.", ar: "وجود مرتب ثابت يعني موافقة مضمونة من البنك." },
-    reality: { en: "Banks also evaluate i-Score, employer listing, existing DBR obligations, and document accuracy.", ar: "البنك يقيم أيضاً سجل آي سكور، تكويد جهة العمل، عبء الدين القائم، ودقة الأوراق." },
+    myth: {
+      en: "A regular salary guarantees bank approval.",
+      ar: "وجود مرتب ثابت بيضمن موافقة البنك.",
+    },
+    reality: {
+      en: "Banks also assess credit history, employer eligibility, existing obligations and documentation.",
+      ar: "البنك بيراجع كمان تاريخك الائتماني وجهة عملك والتزاماتك الحالية والمستندات المطلوبة.",
+    },
   },
   {
-    myth: { en: "The highest offered loan amount is always best.", ar: "أكبر مبلغ قرض متاح هو دائماً الخيار الأفضل." },
-    reality: { en: "Higher principal or longer tenure raises total interest paid; balance need with safe monthly cash flow.", ar: "المبلغ الأكبر والمدة الأطول يرفعان إجمالي الفوائد؛ الخيار الأصح يوازن بين الاحتياج والقدرة الشهرية." },
+    myth: {
+      en: "The highest financing amount is always the best option.",
+      ar: "أكبر مبلغ تمويل هو أفضل اختيار.",
+    },
+    reality: {
+      en: "A larger amount or longer repayment period may increase total borrowing costs. Consider your needs and repayment capacity.",
+      ar: "زيادة المبلغ أو مدة السداد ممكن تزود التكلفة الإجمالية. المهم تختار حسب احتياجك وقدرتك على السداد.",
+    },
   },
   {
-    myth: { en: "Only the monthly installment matters.", ar: "القسط الشهري وحده هو ما يهم في القرض." },
-    reality: { en: "Always review reducing vs. flat rate, bank admin fees, insurance, and cumulative repayment.", ar: "يجب مراجعة نوع العائد المتناقص، المصاريف الإدارية، التأمين، وإجمالي السداد طوال المدة." },
+    myth: {
+      en: "Only the monthly installment matters.",
+      ar: "المهم هو قيمة القسط الشهري بس.",
+    },
+    reality: {
+      en: "Review the interest calculation method, bank charges, insurance and total repayment amount.",
+      ar: "لازم تراجع طريقة حساب الفائدة ورسوم البنك والتأمين وإجمالي المبلغ اللي هتسدده.",
+    },
   },
   {
-    myth: { en: "Extra bank document requests mean rejection.", ar: "طلب البنك لأوراق إضافية يعني رفض الطلب." },
-    reality: { en: "Supplemental requests are routine underwriting verification — prompt response keeps your file moving.", ar: "استيفاء المستندات خطوة طبيعية في الدراسة الائتمانية ولا تعني الرفض؛ سرعة التجهيز تحافظ على المسار." },
+    myth: {
+      en: "Additional document requests mean rejection.",
+      ar: "طلب البنك أوراق إضافية معناه الرفض.",
+    },
+    reality: {
+      en: "Banks may request further documents during assessment. A request alone does not mean rejection.",
+      ar: "البنك ممكن يطلب مستندات إضافية أثناء الدراسة، وده في حد ذاته مش معناه رفض الطلب.",
+    },
   },
   {
-    myth: { en: "Some agencies can guarantee bank approval.", ar: "بعض الجهات تستطيع ضمان موافقة البنك." },
-    reality: { en: "No legitimate intermediary can guarantee approval. Final credit decisions rest exclusively with the lending bank.", ar: "لا يوجد وسيط شرعي يضمن موافقة البنك. القرار الائتماني حصري للبنك المانح؛ ودورنا تنظيم ملفك ومتابعته باحترافية." },
+    myth: {
+      en: "An intermediary can guarantee bank approval.",
+      ar: "شركة تسهيل التمويل تقدر تضمن موافقة البنك.",
+    },
+    reality: {
+      en: "Money Makers facilitates applications. The lending bank alone makes the final credit decision.",
+      ar: "Money Makers بتسهّل إجراءات التقديم، لكن قرار الموافقة النهائي من اختصاص البنك المموّل فقط.",
+    },
   },
 ];
 
@@ -226,61 +368,61 @@ export const MANDATORY_FAQS = [
   {
     q: {
       en: "Does a lower monthly installment mean a lower total cost?",
-      ar: "هل القسط الشهري الأقل يعني تكلفة إجمالية أقل؟",
+      ar: "هل القسط الشهري الأقل معناه تكلفة إجمالية أقل؟",
     },
     a: {
-      en: "No. Extending repayment tenure lowers the monthly installment, but interest accrues over more years, increasing cumulative total repayment. We walk you through both monthly comfort and total cost side by side.",
-      ar: "لا. إطالة مدة السداد تقلل القسط الشهري لكنها تزيد عدد سنوات احتساب العائد، مما يرفع إجمالي المبلغ المسدد في النهاية. نساعدك على مقارنة القسط الشهري والتكلفة الإجمالية معاً بوضوح.",
+      en: "Not necessarily. A longer repayment period may reduce monthly installments while increasing total interest, depending on the financing terms. We help you understand both figures.",
+      ar: "مش بالضرورة. زيادة مدة السداد ممكن تقلل القسط الشهري، لكنها ممكن تزود إجمالي الفوائد حسب شروط التمويل. بنساعدك تفهم الرقمين قبل التقديم.",
     },
   },
   {
     q: {
-      en: "Working capital vs. equipment financing — what is the difference?",
-      ar: "ما الفرق بين تمويل رأس المال العامل وتمويل الآلات والمعدات؟",
+      en: "What is the difference between working capital and equipment financing?",
+      ar: "إيه الفرق بين تمويل رأس المال العامل وتمويل المعدات؟",
     },
     a: {
-      en: "Working capital funds recurring operational cycles (inventory, payroll, receivables collection gaps), whereas equipment and machinery financing matches longer-term productive industrial assets to medium-term repayment.",
-      ar: "رأس المال العامل يغطي دورات التشغيل اليومية والمخزون وفجوات التحصيل قصيرة الأجل، بينما تمويل الآلات والمعدات يمول الأصول الإنتاجية وخطوط الإنتاج بآجال سداد متوسطة الأجل تناسب عمر المعدة.",
+      en: "Working capital supports day-to-day expenses such as inventory, payroll and collection gaps. Equipment financing supports the purchase of productive assets, typically with repayment terms suited to their use.",
+      ar: "تمويل رأس المال العامل بيساعد في تغطية احتياجات التشغيل اليومية زي المخزون والمرتبات وفجوات التحصيل. أما تمويل المعدات فبيكون لشراء أصول إنتاجية، بمدة سداد تناسب طبيعة استخدامها حسب البرنامج.",
     },
   },
   {
     q: {
-      en: "Why do Egyptian banks request proof of income and bank statements?",
-      ar: "لماذا تطلب البنوك المصرية إثبات الدخل وكشوف الحساب البنكي؟",
+      en: "Why do banks request income proof and bank statements?",
+      ar: "ليه البنك بيطلب إثبات الدخل وكشف الحساب؟",
     },
     a: {
-      en: "Banks must verify sustainable repayment capacity and Central Bank of Egypt (CBE) Debt Burden Ratio (DBR) standards before extending credit. Organized proofs prevent underwriting delays.",
-      ar: "تلتزم البنوك بالتحقق من القدرة المستدامة على السداد وتطبيق ضوابط البنك المركزي المصري لنسبة عبء الدين قبل منح أي تمويل؛ وتنظيم هذه المستندات يمنع تأخير الدراسة.",
+      en: "Banks use these documents to assess income stability, repayment capacity and applicable debt burden requirements. Complete records can help reduce avoidable delays.",
+      ar: "عشان يقيّم استقرار دخلك وقدرتك على السداد ونسبة عبء الدين وفقًا للشروط المطبقة. اكتمال المستندات ممكن يساعد في تقليل التأخير.",
     },
   },
   {
     q: {
       en: "What if the bank requests an additional document after submission?",
-      ar: "ماذا لو طلب البنك مستنداً إضافياً بعد تقديم الملف؟",
+      ar: "لو البنك طلب مستند إضافي بعد التقديم، إيه اللي بيحصل؟",
     },
     a: {
-      en: "It is a routine step in bank credit underwriting — not a rejection. Money Makers coordinates rapid clarification, document preparation, and prompt follow-up with the bank desk.",
-      ar: "هذه خطوة طبيعية تماماً في مرحلة الدراسة الائتمانية ولا تعني الرفض. يقوم فريق موني ميكرز بتنسيق وتجهيز المستند المطلوب بسرعة لضمان استمرار سير الملف بسلاسة.",
+      en: "Additional requests can be part of the assessment process and do not necessarily indicate rejection. We help clarify the requirement, prepare the relevant documents and follow up.",
+      ar: "طلب مستندات إضافية ممكن يكون جزء من دراسة الطلب ومش بالضرورة معناه الرفض. بنساعدك تفهم المطلوب وتجهّز المستندات وبنتابع مع البنك.",
     },
   },
   {
     q: {
-      en: "When do you pay Money Makers' service fee, and how does it differ from bank fees?",
-      ar: "متى تُدفع رسوم خدمة موني ميكرز، وما الفرق بينها وبين مصاريف البنك؟",
+      en: "When are Money Makers service fees paid, and how do they differ from bank fees?",
+      ar: "إمتى بدفع أتعاب Money Makers وإيه الفرق بينها وبين رسوم البنك؟",
     },
     a: {
-      en: "Money Makers operates on a transparent success-based facilitation service fee model, agreed in writing before engagement. It covers consultation, file organization, channel alignment, and follow-up — completely separate from interest rates, administrative fees, and insurance charged directly by the lending bank.",
-      ar: "تعمل موني ميكرز بنموذج رسوم خدمة تسهيل شفاف قائم على الإنجاز يتم الاتفاق عليه كتابةً قبل البدء، ويغطي الاستشارة وتجهيز الملف والمتابعة — وهو منفصل تماماً عن الفوائد والمصاريف الإدارية والتأمين التي يحددها ويحصلها البنك المانح مباشرة.",
+      en: "Our success-based service fee terms and payment milestones are explained in writing before engagement. They cover consultation, file preparation, bank program matching and follow-up, separately from bank interest, charges and insurance. No administrative fees are collected by Money Makers before engagement begins.",
+      ar: "بنوضح شروط الأتعاب المرتبطة بنجاح الخدمة ومراحل السداد كتابةً قبل بدء التعامل. الأتعاب بتغطي الاستشارة وتجهيز الملف وتحديد البرامج البنكية والمتابعة، وهي منفصلة عن فوائد البنك ورسومه والتأمين. الشركة لا تحصل على أي مصاريف إدارية قبل بدء التعامل.",
     },
   },
   {
     q: {
       en: "Can Money Makers guarantee bank loan approval?",
-      ar: "هل تضمن موني ميكرز موافقة البنك على القرض؟",
+      ar: "هل Money Makers تقدر تضمن موافقة البنك على القرض؟",
     },
     a: {
-      en: "No. No legitimate financial intermediary can guarantee bank approval. Money Makers is an independent facilitation partner — not a bank or direct lender. All credit underwriting, interest rates, and final approval decisions rest exclusively with the lending bank.",
-      ar: "لا. لا يمكن لأي وسيط تمويل شرعي ضمان موافقة البنك. موني ميكرز شريك وساطة وتسهيل إجراءات مستقل وليست بنكاً أو جهة إقراض مباشر؛ وجميع قرارات التقييم الائتماني وأسعار العائد والموافقة النهائية تخص البنك المانح وحده.",
+      en: "No. Money Makers is an independent financing facilitation company, not a lender. The bank independently determines eligibility, financing terms and final approval.",
+      ar: "لا. Money Makers شركة مستقلة لتسهيل إجراءات التمويل، مش جهة إقراض. البنك المموّل هو المسؤول عن تقييم الأهلية وتحديد شروط التمويل وإصدار قرار الموافقة النهائي.",
     },
   },
 ];

@@ -60,24 +60,31 @@ export function DocumentChecklist() {
     >
       <div className="mb-6 flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div className="space-y-1.5">
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#D8B159]">
-            {isAr ? "قائمة جاهزية 7 فئات" : "7-PROFILE READINESS CHECKLIST"}
+          <p className="text-xs font-bold tracking-[0.14em] text-[#D8B159]">
+            {isAr
+              ? "قائمة مراجعة المستندات لـ٧ فئات"
+              : "7-PROFILE DOCUMENT READINESS CHECKLIST"}
           </p>
           <h2
             id="checklist-heading"
             className="font-display text-2xl font-bold text-[#F7F4EC] sm:text-4xl"
           >
-            {isAr ? "اختبر اكتمال مستنداتك" : "Check Your File Readiness"}
+            {isAr
+              ? "ملفك جاهز للتقديم بنسبة قد إيه؟"
+              : "How Ready Is Your Financing File?"}
           </h2>
         </div>
 
         <div className="flex items-center gap-3">
           <div className="text-end">
             <p className="text-xs font-semibold text-[#B5AA92]">
-              {isAr ? "جاهزية الأوراق" : "File Readiness"}
+              {isAr ? "مدى اكتمال الملف" : "File Readiness"}
             </p>
             <p className="font-display text-xl font-bold text-[#D8B159] mm-tabular">
               {readyCount} / {totalCount} ({pct}%)
+            </p>
+            <p className="text-[11px] text-[#B5AA92]/80">
+              {isAr ? "نسبة استكمال المستندات" : "Document checklist completion"}
             </p>
           </div>
         </div>
@@ -198,10 +205,10 @@ export function DocumentChecklist() {
         </button>
       </div>
 
-      <p className="mt-4 text-[11px] text-[#B5AA92]">
+      <p className="mt-4 text-[11px] leading-relaxed text-[#B5AA92]">
         {isAr
-          ? "تعكس هذه القائمة جاهزية التنظيم المستندي فقط وليست موافقة مسبقة من أي بنك."
-          : "This readiness gauge reflects document preparation completeness only — not a bank credit decision or pre-approval."}
+          ? "المؤشر ده بيوضح مدى اكتمال المستندات فقط، ومش معناه إنك مؤهل للتمويل أو حصلت على موافقة مبدئية أو نهائية."
+          : "This indicator measures document completion only. It does not indicate credit eligibility, pre-approval or final approval."}
       </p>
     </section>
   );

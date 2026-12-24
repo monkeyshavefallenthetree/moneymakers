@@ -113,9 +113,57 @@ const VAULT_PIPS = [
   },
 ];
 
-export function MotionGraphicsFlow() {
+const HOW_IT_WORKS_PIPS = [
+  {
+    id: "id",
+    label: { en: "ID", ar: "البطاقة" },
+    rx: 304,
+    ry: 22,
+    rw: 176,
+    anchorX: 440,
+    anchorY: 112,
+    isTop: true,
+  },
+  {
+    id: "inc",
+    label: { en: "Income", ar: "الدخل" },
+    rx: 492,
+    ry: 22,
+    rw: 176,
+    anchorX: 520,
+    anchorY: 112,
+    isTop: true,
+  },
+  {
+    id: "file",
+    label: { en: "Bank Documents", ar: "المستندات البنكية" },
+    rx: 288,
+    ry: 286,
+    rw: 184,
+    anchorX: 440,
+    anchorY: 228,
+    isTop: false,
+  },
+  {
+    id: "dbr",
+    label: { en: "DBR", ar: "نسبة عبء الدين" },
+    rx: 484,
+    ry: 286,
+    rw: 214,
+    anchorX: 520,
+    anchorY: 228,
+    isTop: false,
+  },
+];
+
+export function MotionGraphicsFlow({
+  variant = "home",
+}: {
+  variant?: "home" | "howItWorks";
+} = {}) {
   const { lang, announce, openJourneyModal } = useAtelier();
   const isAr = lang === "ar";
+  const isHiw = variant === "howItWorks";
   const prefersReduced = useReducedMotion();
 
   const [sector, setSector] = useState<Sector>("b2c");
@@ -127,8 +175,17 @@ export function MotionGraphicsFlow() {
   const obsidianCoreId = `flow-obsidian-${uid}`;
   const glowFilterId = `flow-glow-${uid}`;
 
-  const nodes = sector === "b2c" ? B2C_NODES : B2B_NODES;
+  const b2cNodesForVariant = isHiw
+    ? B2C_NODES.map((n) =>
+        n.id === "car"
+          ? { ...n, label: { en: "Car Financing", ar: "تمويل السيارات" } }
+          : n
+      )
+    : B2C_NODES;
+
+  const nodes = sector === "b2c" ? b2cNodesForVariant : B2B_NODES;
   const activeNode = nodes[selectedIdx] ?? nodes[0];
+  const vaultPips = isHiw ? HOW_IT_WORKS_PIPS : VAULT_PIPS;
   const animateMotionActive = !paused && !prefersReduced;
 
   const outPath = "M 548 170 C 625 170, 645 170, 714 170";
@@ -142,13 +199,25 @@ export function MotionGraphicsFlow() {
       <div className="mb-6 flex flex-col justify-between gap-4 md:mb-8 md:flex-row md:items-end">
         <div className="space-y-2">
           <p className="text-xs font-bold tracking-[0.12em] text-[#D8B159]">
-            {isAr ? "دليل تفاعلي للتمويل" : "Interactive Financing Guide"}
+            {isHiw
+              ? isAr
+                ? "رحلة التمويل التفاعلية"
+                : "INTERACTIVE FINANCING JOURNEY"
+              : isAr
+                ? "دليل تفاعلي للتمويل"
+                : "Interactive Financing Guide"}
           </p>
           <h2
             id="capital-flow-heading"
             className="font-display text-3xl font-bold text-[#F7F4EC] sm:text-5xl"
           >
-            {isAr ? "رحلتك مع التمويل، خطوة بخطوة." : "Your Financing Journey"}
+            {isHiw
+              ? isAr
+                ? "من تحديد احتياجك لحد قرار البنك"
+                : "From Your Financing Goal to the Bank's Decision"
+              : isAr
+                ? "رحلتك مع التمويل، خطوة بخطوة."
+                : "Your Financing Journey"}
           </h2>
         </div>
 
@@ -301,7 +370,15 @@ export function MotionGraphicsFlow() {
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-[0.06em] text-[#D8B159]">
                 <span className="h-2 w-2 rounded-full bg-[#D8B159]" aria-hidden="true" />
-                <span>{isAr ? "01 | هدف التمويل" : "01 | Financing Goal"}</span>
+                <span>
+                  {isHiw
+                    ? isAr
+                      ? "٠١ · تحديد هدف التمويل"
+                      : "01 · FINANCING GOAL SELECTED"
+                    : isAr
+                      ? "01 | هدف التمويل"
+                      : "01 | Financing Goal"}
+                </span>
               </span>
             </div>
             <p className="mt-2 text-lg font-extrabold text-[#F7F4EC]">
@@ -309,12 +386,20 @@ export function MotionGraphicsFlow() {
             </p>
             <p className="mt-0.5 text-xs text-[#E6D3A3]/82">
               {sector === "b2c"
-                ? isAr
-                  ? "تمويل الأفراد | مراجعة الطلب"
-                  : "Individual Financing | Application Review"
-                : isAr
-                  ? "تمويل الشركات | مراجعة الطلب"
-                  : "Business Financing | Application Review"}
+                ? isHiw
+                  ? isAr
+                    ? "مسار تمويل الأفراد · مراجعة مبدئية للملف"
+                    : "Individual financing track · Initial file review"
+                  : isAr
+                    ? "تمويل الأفراد | مراجعة الطلب"
+                    : "Individual Financing | Application Review"
+                : isHiw
+                  ? isAr
+                    ? "مسار تمويل الشركات · مراجعة مبدئية للملف"
+                    : "Business financing track · Initial file review"
+                  : isAr
+                    ? "تمويل الشركات | مراجعة الطلب"
+                    : "Business Financing | Application Review"}
             </p>
           </div>
 
@@ -336,21 +421,29 @@ export function MotionGraphicsFlow() {
               <span className="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-[0.04em] text-[#E6D3A3]">
                 <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[#D8B159]" aria-hidden="true" />
                 <span>
-                  {isAr
-                    ? "مراجعة الملف مع Money Makers | 4 نقاط أساسية"
-                    : "Money Makers File Review | 4 Checks"}
+                  {isHiw
+                    ? isAr
+                      ? "٠٢ · مراجعة الملف مع Money Makers | ٤ نقاط للمراجعة"
+                      : "02 · MONEY MAKERS FILE REVIEW | 4 CHECKS"
+                    : isAr
+                      ? "مراجعة الملف مع Money Makers | 4 نقاط أساسية"
+                      : "Money Makers File Review | 4 Checks"}
                 </span>
               </span>
             </div>
             <p className="mt-1.5 text-sm font-bold text-[#F7F4EC]">
-              {isAr
-                ? "مراجعة وضعك المالي وقدرتك على السداد"
-                : "Reviewing Your Profile and Repayment Capacity"}
+              {isHiw
+                ? isAr
+                  ? "مراجعة المستندات والقدرة على السداد"
+                  : "Document Review & Repayment Capacity Assessment"
+                : isAr
+                  ? "مراجعة وضعك المالي وقدرتك على السداد"
+                  : "Reviewing Your Profile and Repayment Capacity"}
             </p>
 
             {/* 4 Golden Check Chips */}
             <div className="mt-3 grid grid-cols-2 gap-2">
-              {VAULT_PIPS.map((pip, idx) => (
+              {vaultPips.map((pip, idx) => (
                 <div
                   key={pip.id}
                   className="flex items-start gap-2 rounded-xl border border-[#D8B159]/40 bg-[#0A0907]/90 px-3 py-2.5"
@@ -395,16 +488,24 @@ export function MotionGraphicsFlow() {
               <span className="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-[0.04em] text-[#D8B159]">
                 <Landmark className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 <span>
-                  {isAr
-                    ? "التقديم للبنك | القرار النهائي للبنك"
-                    : "Bank Submission | Final Decision by the Bank"}
+                  {isHiw
+                    ? isAr
+                      ? "٠٣ · تقديم الطلب للبنك | القرار النهائي للبنك"
+                      : "03 · BANK SUBMISSION | BANK MAKES THE FINAL DECISION"
+                    : isAr
+                      ? "التقديم للبنك | القرار النهائي للبنك"
+                      : "Bank Submission | Final Decision by the Bank"}
                 </span>
               </span>
             </div>
             <p className="mt-2 text-base font-extrabold text-[#F7F4EC]">
-              {isAr
-                ? "من تقديم الملف لحد قرار البنك"
-                : "From Application to Bank Decision"}
+              {isHiw
+                ? isAr
+                  ? "تنسيق تقديم الطلب ومتابعته"
+                  : "Coordinated Application Submission & Follow-Up"
+                : isAr
+                  ? "من تقديم الملف لحد قرار البنك"
+                  : "From Application to Bank Decision"}
             </p>
           </div>
 
@@ -584,7 +685,7 @@ export function MotionGraphicsFlow() {
               })}
 
               {/* Leader Hairlines From Vault To 4 Checks */}
-              {VAULT_PIPS.map((pip) => (
+              {vaultPips.map((pip) => (
                 <line
                   key={`leader-${pip.id}`}
                   x1={pip.rx + pip.rw / 2}
@@ -659,7 +760,7 @@ export function MotionGraphicsFlow() {
               </g>
 
               {/* 4 Live Check Pips Around Core */}
-              {VAULT_PIPS.map((pip, idx) => (
+              {vaultPips.map((pip, idx) => (
                 <g key={pip.id}>
                   <rect
                     x={pip.rx}
@@ -722,27 +823,45 @@ export function MotionGraphicsFlow() {
                   fontWeight="700"
                   letterSpacing="0.8"
                 >
-                  {isAr ? "التقديم للبنك" : "Bank Submission"}
+                  {isHiw
+                    ? isAr
+                      ? "تقديم الطلب للبنك"
+                      : "BANK SUBMISSION"
+                    : isAr
+                      ? "التقديم للبنك"
+                      : "Bank Submission"}
                 </text>
                 <text
                   x="810"
                   y="158"
                   textAnchor="middle"
                   fill="#F7F4EC"
-                  fontSize="13.5"
+                  fontSize="12.5"
                   fontWeight="800"
                 >
-                  {isAr ? "من تقديم الملف" : "From Application"}
+                  {isHiw
+                    ? isAr
+                      ? "تنسيق تقديم الطلب"
+                      : "Coordinated Submission"
+                    : isAr
+                      ? "من تقديم الملف"
+                      : "From Application"}
                 </text>
                 <text
                   x="810"
                   y="177"
                   textAnchor="middle"
                   fill="#F7F4EC"
-                  fontSize="13.5"
+                  fontSize="12.5"
                   fontWeight="800"
                 >
-                  {isAr ? "لحد قرار البنك" : "to Bank Decision"}
+                  {isHiw
+                    ? isAr
+                      ? "ومتابعته"
+                      : "& Follow-Up"
+                    : isAr
+                      ? "لحد قرار البنك"
+                      : "to Bank Decision"}
                 </text>
                 <rect
                   x="726"
@@ -758,10 +877,16 @@ export function MotionGraphicsFlow() {
                   y="213"
                   textAnchor="middle"
                   fill="#E6D3A3"
-                  fontSize={isAr ? "10.5" : "9.5"}
+                  fontSize={isAr ? "10.5" : "9.2"}
                   fontWeight="600"
                 >
-                  {isAr ? "القرار النهائي للبنك" : "Final Decision by the Bank"}
+                  {isHiw
+                    ? isAr
+                      ? "القرار النهائي للبنك"
+                      : "Bank Makes Final Decision"
+                    : isAr
+                      ? "القرار النهائي للبنك"
+                      : "Final Decision by the Bank"}
                 </text>
               </g>
             </svg>
@@ -771,45 +896,75 @@ export function MotionGraphicsFlow() {
           <div className="relative z-10 mt-5 grid grid-cols-3 gap-4 border-t border-[#2A2518] pt-5">
             <div className="rounded-xl border border-[#2A2518] bg-[#12100C]/90 p-3.5">
               <p className="text-[11px] font-bold text-[#D8B159]">
-                {isAr ? "01 | هدف التمويل" : "01 | Financing Goal"}
+                {isHiw
+                  ? isAr
+                    ? "٠١ · تحديد هدف التمويل"
+                    : "01 · FINANCING GOAL SELECTED"
+                  : isAr
+                    ? "01 | هدف التمويل"
+                    : "01 | Financing Goal"}
               </p>
               <p className="mt-1 text-sm font-bold text-[#F7F4EC]">
                 {activeNode.label[lang]}
               </p>
               <p className="mt-0.5 text-xs text-[#E6D3A3]/78">
                 {sector === "b2c"
-                  ? isAr
-                    ? "تمويل الأفراد | مراجعة الطلب"
-                    : "Individual Financing | Application Review"
-                  : isAr
-                    ? "تمويل الشركات | مراجعة الطلب"
-                    : "Business Financing | Application Review"}
+                  ? isHiw
+                    ? isAr
+                      ? "مسار تمويل الأفراد · مراجعة مبدئية للملف"
+                      : "Individual financing track · Initial file review"
+                    : isAr
+                      ? "تمويل الأفراد | مراجعة الطلب"
+                      : "Individual Financing | Application Review"
+                  : isHiw
+                    ? isAr
+                      ? "مسار تمويل الشركات · مراجعة مبدئية للملف"
+                      : "Business financing track · Initial file review"
+                    : isAr
+                      ? "تمويل الشركات | مراجعة الطلب"
+                      : "Business Financing | Application Review"}
               </p>
             </div>
 
             <div className="rounded-xl border border-[#D8B159]/35 bg-[#16130C]/90 p-3.5">
               <p className="text-[11px] font-bold text-[#D8B159]">
-                {isAr
-                  ? "مراجعة الملف مع Money Makers | 4 نقاط أساسية"
-                  : "Money Makers File Review | 4 Checks"}
+                {isHiw
+                  ? isAr
+                    ? "٠٢ · مراجعة الملف مع Money Makers | ٤ نقاط للمراجعة"
+                    : "02 · MONEY MAKERS FILE REVIEW | 4 CHECKS"
+                  : isAr
+                    ? "مراجعة الملف مع Money Makers | 4 نقاط أساسية"
+                    : "Money Makers File Review | 4 Checks"}
               </p>
               <p className="mt-1 text-sm font-bold text-[#F7F4EC]">
-                {isAr
-                  ? "مراجعة وضعك المالي وقدرتك على السداد"
-                  : "Reviewing Your Profile and Repayment Capacity"}
+                {isHiw
+                  ? isAr
+                    ? "مراجعة المستندات والقدرة على السداد"
+                    : "Document Review & Repayment Capacity Assessment"
+                  : isAr
+                    ? "مراجعة وضعك المالي وقدرتك على السداد"
+                    : "Reviewing Your Profile and Repayment Capacity"}
               </p>
             </div>
 
             <div className="rounded-xl border border-[#2A2518] bg-[#12100C]/90 p-3.5">
               <p className="text-[11px] font-bold text-[#D8B159]">
-                {isAr
-                  ? "التقديم للبنك | القرار النهائي للبنك"
-                  : "Bank Submission | Final Decision by the Bank"}
+                {isHiw
+                  ? isAr
+                    ? "٠٣ · تقديم الطلب للبنك | القرار النهائي للبنك"
+                    : "03 · BANK SUBMISSION | BANK MAKES THE FINAL DECISION"
+                  : isAr
+                    ? "التقديم للبنك | القرار النهائي للبنك"
+                    : "Bank Submission | Final Decision by the Bank"}
               </p>
               <p className="mt-1 text-sm font-bold text-[#F7F4EC]">
-                {isAr
-                  ? "من تقديم الملف لحد قرار البنك"
-                  : "From Application to Bank Decision"}
+                {isHiw
+                  ? isAr
+                    ? "تنسيق تقديم الطلب ومتابعته"
+                    : "Coordinated Application Submission & Follow-Up"
+                  : isAr
+                    ? "من تقديم الملف لحد قرار البنك"
+                    : "From Application to Bank Decision"}
               </p>
             </div>
           </div>
@@ -839,12 +994,22 @@ export function MotionGraphicsFlow() {
         <div className="rounded-2xl border border-[#2A2518] bg-[#12100C] p-5 sm:p-6">
           <div className="flex flex-col items-start gap-1.5">
             <span className="text-xs font-bold tracking-[0.08em] text-[#FCA5A5]">
-              {isAr ? "لو بتقدم بنفسك" : "Applying Independently"}
+              {isHiw
+                ? isAr
+                  ? "التقديم بشكل مستقل"
+                  : "APPLYING INDEPENDENTLY"
+                : isAr
+                  ? "لو بتقدم بنفسك"
+                  : "Applying Independently"}
             </span>
             <p className="text-xs font-medium leading-relaxed text-[#B5AA92]">
-              {isAr
-                ? "بتقارن شروط البنوك، وبتجهز الورق وبتتابع طلبك بنفسك."
-                : "Comparing bank requirements, preparing documents and following up independently."}
+              {isHiw
+                ? isAr
+                  ? "زيارات للفروع · أوراق ناقصة · احتمالية التأخير"
+                  : "Branch visits · Missing documents · Potential delays"
+                : isAr
+                  ? "بتقارن شروط البنوك، وبتجهز الورق وبتتابع طلبك بنفسك."
+                  : "Comparing bank requirements, preparing documents and following up independently."}
             </p>
           </div>
           <svg
@@ -874,12 +1039,22 @@ export function MotionGraphicsFlow() {
         <div className="rounded-2xl border border-[#D8B159]/45 bg-[#16130C]/90 p-5 sm:p-6">
           <div className="flex flex-col items-start gap-1.5">
             <span className="text-xs font-bold tracking-[0.08em] text-[#D8B159]">
-              {isAr ? "مع Money Makers" : "With Money Makers"}
+              {isHiw
+                ? isAr
+                  ? "مع Money Makers"
+                  : "WITH MONEY MAKERS"
+                : isAr
+                  ? "مع Money Makers"
+                  : "With Money Makers"}
             </span>
             <p className="text-xs font-medium leading-relaxed text-[#F7F4EC]">
-              {isAr
-                ? "بندرس وضعك، ونراجع ملفك، ونساعدك في التقديم والمتابعة."
-                : "Assess your profile, review your documents, submit and follow up."}
+              {isHiw
+                ? isAr
+                  ? "٠١ استشارة ← ٠٢ مراجعة الملف ← ٠٣ التقديم ← ٠٤ المتابعة"
+                  : "01 Consultation → 02 File Review → 03 Submission → 04 Follow-Up"
+                : isAr
+                  ? "بندرس وضعك، ونراجع ملفك، ونساعدك في التقديم والمتابعة."
+                  : "Assess your profile, review your documents, submit and follow up."}
             </p>
           </div>
           <svg

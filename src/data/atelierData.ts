@@ -940,45 +940,55 @@ export const MANDATORY_FAQS: FaqItem[] = [
   },
 ];
 
-export const CORE_PILLARS: Array<{ index: string; title: BilingualText; body: BilingualText }> = [
+export const CORE_PILLARS: Array<{
+  index: string;
+  arIndex: string;
+  title: BilingualText;
+  body: BilingualText;
+}> = [
   {
     index: "01",
+    arIndex: "٠١",
     title: { en: "Simplicity", ar: "البساطة" },
     body: {
-      en: "Turning dense banking jargon and multi-page checklists into plain, actionable Cairo guidance.",
-      ar: "تحويل المصطلحات البنكية المعقدة إلى خطوات عملية واضحة وسهلة التنفيذ.",
+      en: "We explain banking terms and documentation requirements in clear, practical language.",
+      ar: "بنوضح المصطلحات البنكية والمستندات المطلوبة بطريقة سهلة وعملية.",
     },
   },
   {
     index: "02",
-    title: { en: "Guidance", ar: "التوجيه الحقيقي" },
+    arIndex: "٠٢",
+    title: { en: "Guidance", ar: "التوجيه" },
     body: {
-      en: "Real people walking beside you — never generic scripts, chatbots, or informal promises.",
-      ar: "دعم حقيقي من متخصصين يرافقونك في كل مرحلة وليس مجرد أوراق أو ردود آلية.",
+      en: "Our team provides personalized support, helping you understand what is required at each stage of your application.",
+      ar: "فريقنا بيتابع معاك بشكل مباشر، عشان تعرف المطلوب منك في كل مرحلة من مراحل التقديم.",
     },
   },
   {
     index: "03",
+    arIndex: "٠٣",
     title: { en: "Transparency", ar: "الشفافية" },
     body: {
-      en: "Clear separation between our written success-based service terms and the lending bank's official charges.",
-      ar: "فصل صريح ومكتوب بين أتعاب التيسير الخاصة بنا وبين مصاريف وفوائد البنك المموّل.",
+      en: "We explain our service scope and written success-based fee terms separately from the lending bank’s interest and charges.",
+      ar: "بنوضح نطاق خدماتنا وشروط الأتعاب المرتبطة بنجاح الخدمة كتابةً، بشكل منفصل عن فوائد البنك ورسومه.",
     },
   },
   {
     index: "04",
+    arIndex: "٠٤",
     title: { en: "Professionalism", ar: "الاحترافية" },
     body: {
-      en: "Institutional-grade dossier formatting calibrated to what Egyptian bank credit committees expect.",
-      ar: "تنظيم ملفات بمستوى مؤسسي يتوافق مع معايير لجان الائتمان في البنوك المصرية.",
+      en: "We organize financing applications and supporting documents in line with the relevant bank’s requirements.",
+      ar: "بنجهز وننظم ملفات التمويل والمستندات بما يتناسب مع متطلبات البنك المعني.",
     },
   },
   {
     index: "05",
-    title: { en: "Follow-Through", ar: "المتابعة حتى النهاية" },
+    arIndex: "٠٥",
+    title: { en: "Commitment & Follow-Up", ar: "الالتزام والمتابعة" },
     body: {
-      en: "Consistent accountability from initial diagnostic through submission, inquiries, and final bank decision.",
-      ar: "التزام فعلي بالمتابعة من أول استشارة وحتى استكمال التقييم وصدور قرار البنك.",
+      en: "We stay involved from the initial assessment through submission and additional bank requests, until the bank communicates its decision.",
+      ar: "بنتابع معاك من أول تقييم الحالة، مرورًا بالتقديم واستكمال طلبات البنك، لحد صدور القرار.",
     },
   },
 ];

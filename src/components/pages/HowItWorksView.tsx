@@ -24,7 +24,7 @@ export function HowItWorksView() {
         <Breadcrumbs
           current={{
             href: "/how-it-works",
-            label: { en: "How It Works", ar: "كيف نعمل" },
+            label: { en: "How It Works", ar: "خطوات التعامل" },
           }}
         />
 
@@ -44,36 +44,40 @@ export function HowItWorksView() {
           />
           <div className="absolute inset-0 bg-gradient-to-r from-[#050504]/95 via-[#16130C]/82 to-[#050504]/80" />
           <div className="relative z-10 max-w-3xl space-y-4">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#D8B159]">
-              {isAr ? "رحلة العميل في 4 خطوات" : "THE 4-STEP FACILITATION JOURNEY"}
+            <p className="text-xs font-bold tracking-[0.14em] text-[#D8B159]">
+              {isAr ? "رحلة التمويل في ٤ خطوات" : "THE 4-STEP FINANCING JOURNEY"}
             </p>
-            <h1 className="font-display text-4xl font-bold leading-[1.02] text-[#F7F4EC] sm:text-6xl">
-              {isAr ? "من الأوراق إلى التقدم الفعلي" : "From Paperwork to Progress."}
-            </h1>
-            <p className="text-base text-[#E6D3A3]">
+            <h1 className="font-display text-3xl font-bold leading-[1.1] text-[#F7F4EC] sm:text-5xl lg:text-6xl">
               {isAr
-                ? "شاهد كيف يتحرك ملفك التمويلي، اختبر جاهزية مستنداتك، وتعرّف على أهم 5 حقائق وأخطاء ومفاهيم خاطئة قبل التقديم لأي بنك في مصر."
-                : "Watch how your file flows into Cairo banking channels, score your document readiness across 7 profiles, and avoid the top pitfalls before applying."}
+                ? "اعرف خطوات التقديم على التمويل من البداية للنهاية"
+                : "Understand Your Financing Journey, Step by Step"}
+            </h1>
+            <p className="text-sm leading-relaxed text-[#E6D3A3] sm:text-base">
+              {isAr
+                ? "اتعرف على طريقة تجهيز وتقديم ملفك، وراجع مدى اكتمال مستنداتك من خلال ٧ فئات مختلفة، واعرف أهم النقاط اللي محتاج تراعيها قبل التقديم."
+                : "Explore how we prepare and submit your application, check your document readiness across seven profiles, and learn what to consider before applying."}
             </p>
           </div>
         </div>
       </div>
 
-      {/* Live Interactive SVG Capital Flow Engine */}
-      <MotionGraphicsFlow />
+      {/* Live Interactive SVG Financing Journey Engine (How It Works Variant) */}
+      <MotionGraphicsFlow variant="howItWorks" />
 
       {/* Official 4 Steps Grid */}
       <div className="mx-auto max-w-[90rem] space-y-16 px-4 sm:px-6 lg:px-8">
         <section aria-labelledby="four-steps-heading" className="space-y-6">
           <div className="space-y-1.5">
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#D8B159]">
-              {isAr ? "خطوات واضحة ومنظمة" : "OFFICIAL 4-STEP ROADMAP"}
+            <p className="text-xs font-bold tracking-[0.14em] text-[#D8B159]">
+              {isAr ? "خطوات التقديم على التمويل" : "YOUR 4-STEP FINANCING ROADMAP"}
             </p>
             <h2
               id="four-steps-heading"
               className="font-display text-3xl font-bold text-[#F7F4EC] sm:text-4xl"
             >
-              {isAr ? "أربع مراحل بمتابعة مستمرة" : "Four Clear Milestones"}
+              {isAr
+                ? "٤ خطوات واضحة من البداية للنهاية"
+                : "Four Steps, Clear at Every Stage"}
             </h2>
           </div>
 
@@ -85,7 +89,7 @@ export function HowItWorksView() {
               >
                 <div className="space-y-3">
                   <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#D8B159]/50 bg-[#16130C] text-xs font-bold text-[#D8B159] mm-tabular">
-                    {st.num}
+                    {isAr ? st.arNum : st.num}
                   </span>
                   <h3 className="font-display text-xl font-bold text-[#F7F4EC]">
                     {st.title[lang]}
@@ -112,12 +116,14 @@ export function HowItWorksView() {
         >
           <div className="rounded-3xl border border-[#2A2518] bg-[#12100C] p-6 sm:p-8 space-y-5">
             <div className="flex items-center gap-2.5">
-              <CheckCircle2 className="h-5 w-5 text-[#D8B159]" aria-hidden="true" />
+              <CheckCircle2 className="h-5 w-5 shrink-0 text-[#D8B159]" aria-hidden="true" />
               <h2
                 id="edu-guides-heading"
                 className="font-display text-2xl font-bold text-[#F7F4EC]"
               >
-                {isAr ? "5 أمور يجب معرفتها قبل التقديم" : "5 Things to Know Before Applying"}
+                {isAr
+                  ? "٥ حاجات مهم تعرفها قبل التقديم"
+                  : "5 Things to Know Before Applying"}
               </h2>
             </div>
             <ol className="space-y-3.5">
@@ -127,7 +133,7 @@ export function HowItWorksView() {
                   className="flex gap-3.5 rounded-xl border border-[#2A2518] bg-[#0B0A08] p-4"
                 >
                   <span className="font-display text-sm font-bold text-[#D8B159] mm-tabular">
-                    {item.num}
+                    {isAr ? item.arNum : item.num}
                   </span>
                   <div className="space-y-1">
                     <p className="text-sm font-bold text-[#F7F4EC]">
@@ -144,9 +150,11 @@ export function HowItWorksView() {
 
           <div className="rounded-3xl border border-[#2A2518] bg-[#12100C] p-6 sm:p-8 space-y-5">
             <div className="flex items-center gap-2.5">
-              <AlertTriangle className="h-5 w-5 text-[#FCA5A5]" aria-hidden="true" />
+              <AlertTriangle className="h-5 w-5 shrink-0 text-[#FCA5A5]" aria-hidden="true" />
               <h2 className="font-display text-2xl font-bold text-[#F7F4EC]">
-                {isAr ? "5 أخطاء شائعة تجنبها" : "5 Common Mistakes to Avoid"}
+                {isAr
+                  ? "٥ أخطاء شائعة تجنبها قبل التقديم"
+                  : "5 Common Mistakes to Avoid"}
               </h2>
             </div>
             <ol className="space-y-3.5">
@@ -156,7 +164,7 @@ export function HowItWorksView() {
                   className="flex gap-3.5 rounded-xl border border-[#2A2518] bg-[#0B0A08] p-4"
                 >
                   <span className="font-display text-sm font-bold text-[#FCA5A5] mm-tabular">
-                    {item.num}
+                    {isAr ? item.arNum : item.num}
                   </span>
                   <div className="space-y-1">
                     <p className="text-sm font-bold text-[#F7F4EC]">
@@ -175,14 +183,16 @@ export function HowItWorksView() {
         {/* 5 Myths vs Reality */}
         <section aria-labelledby="myths-heading" className="space-y-6">
           <div className="space-y-1.5">
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#D8B159]">
-              {isAr ? "المفاهيم الخاطئة مقابل الحقيقة" : "MYTHS VS. REALITY"}
+            <p className="text-xs font-bold tracking-[0.14em] text-[#D8B159]">
+              {isAr ? "مفاهيم شائعة وحقائق" : "MYTHS VS. REALITY"}
             </p>
             <h2
               id="myths-heading"
               className="font-display text-3xl font-bold text-[#F7F4EC]"
             >
-              {isAr ? "الحقيقة البنكية بدون تضليل" : "Banking Facts Without Hype"}
+              {isAr
+                ? "اعرف حقيقة التمويل البنكي"
+                : "Understand the Facts About Bank Financing"}
             </h2>
           </div>
 
@@ -193,9 +203,9 @@ export function HowItWorksView() {
                 className="flex flex-col justify-between gap-4 rounded-2xl border border-[#2A2518] bg-[#12100C] p-5"
               >
                 <div className="space-y-1.5">
-                  <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-[#FCA5A5]">
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-[0.06em] text-[#FCA5A5]">
                     <ShieldAlert className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>{isAr ? "مفهوم خاطئ" : "Myth"}</span>
+                    <span>{isAr ? "المفهوم الشائع" : "Myth"}</span>
                   </span>
                   <p className="text-sm font-bold text-[#F7F4EC]">
                     “{item.myth[lang]}”
@@ -203,7 +213,7 @@ export function HowItWorksView() {
                 </div>
 
                 <div className="space-y-1.5 border-t border-[#2A2518] pt-3">
-                  <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#D8B159]">
+                  <span className="text-[11px] font-bold tracking-[0.06em] text-[#D8B159]">
                     {isAr ? "الحقيقة" : "Reality"}
                   </span>
                   <p className="text-xs leading-relaxed text-[#E6D3A3]">
