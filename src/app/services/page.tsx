@@ -180,38 +180,38 @@ export default function ServicesPage() {
             </p>
           </div>
 
-          {/* Mobile (< 768px) Clean Stacked Comparison Cards — Zero Horizontal Scroll */}
-          <div className="mt-7 space-y-4 md:hidden">
+          {/* Mobile (< 768px) Desktop-Parity Side-by-Side 2-Column Comparison Cards — Zero Horizontal Scroll */}
+          <div className="mt-7 space-y-3.5 md:hidden">
             {FEE_ROWS.map((row, idx) => (
               <div
                 key={idx}
                 className="overflow-hidden rounded-2xl border border-[#544117]/22 bg-[#EAE2D3]/75 shadow-[0_8px_24px_rgba(11,10,8,0.06)]"
               >
-                <div className="border-b border-[#544117]/15 bg-[#0B0A08] px-4 py-3">
-                  <p className="text-xs font-extrabold tracking-[0.06em] text-[#D8B159]">
+                <div className="border-b border-[#544117]/15 bg-[#0B0A08] px-3.5 py-2.5">
+                  <p className="text-xs font-extrabold tracking-[0.04em] text-[#D8B159]">
                     {row.aspect[lang]}
                   </p>
                 </div>
 
-                <div className="divide-y divide-[#544117]/15">
-                  <div className="bg-[#F4EFE6] p-4">
-                    <p className="text-[11px] font-extrabold tracking-[0.06em] text-[#544117]">
+                <div className="grid grid-cols-2 divide-x divide-[#544117]/15 rtl:divide-x-reverse">
+                  <div className="bg-[#F4EFE6] p-3">
+                    <p className="text-[10px] font-extrabold leading-snug tracking-[0.04em] text-[#544117]">
                       {lang === "en"
                         ? "Money Makers Facilitation Fees"
                         : "أتعاب Money Makers"}
                     </p>
-                    <p className="mt-1.5 text-sm font-bold leading-relaxed text-[#0B0A08]">
+                    <p className="mt-1.5 text-[11.5px] font-bold leading-relaxed text-[#0B0A08]">
                       {row.mm[lang]}
                     </p>
                   </div>
 
-                  <div className="bg-[#EAE2D3]/65 p-4">
-                    <p className="text-[11px] font-extrabold tracking-[0.06em] text-[#544117]/85">
+                  <div className="bg-[#EAE2D3]/70 p-3">
+                    <p className="text-[10px] font-extrabold leading-snug tracking-[0.04em] text-[#544117]/85">
                       {lang === "en"
                         ? "Bank Fees & Interest"
                         : "رسوم وفوائد البنك"}
                     </p>
-                    <p className="mt-1.5 text-sm leading-relaxed text-[#403314]">
+                    <p className="mt-1.5 text-[11.5px] leading-relaxed text-[#403314]">
                       {row.bank[lang]}
                     </p>
                   </div>

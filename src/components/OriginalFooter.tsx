@@ -71,7 +71,7 @@ export function OriginalFooter() {
             <p className="text-xs font-semibold tracking-[0.14em] text-[#D8B159]">
               {lang === "ar" ? "روابط الموقع" : "Navigation"}
             </p>
-            <ul className="mt-5 space-y-3">
+            <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2.5 lg:mt-5 lg:grid-cols-1 lg:gap-y-3">
               {FOOTER_LINKS.map((item) => (
                 <li key={item.href}>
                   <Link

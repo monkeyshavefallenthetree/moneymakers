@@ -5,10 +5,8 @@ import { LayoutGroup, motion, useReducedMotion } from "framer-motion";
 import {
   ArrowRight,
   Building2,
-  Landmark,
   Pause,
   Play,
-  ShieldCheck,
   User,
 } from "lucide-react";
 import { useAtelier } from "@/context/AtelierContext";
@@ -363,171 +361,371 @@ export function MotionGraphicsFlow({
           }}
         />
 
-        {/* PURPOSE-BUILT MOBILE (< 768px) VERTICAL ARCHITECTURAL FLOW ENGINE */}
-        <div className="relative z-10 flex flex-col items-stretch md:hidden">
-          {/* Node 1: Active Goal Selected */}
-          <div className="rounded-2xl border border-[#D8B159]/65 bg-[#19140B] p-4 shadow-[0_12px_32px_rgba(0,0,0,0.5)]">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-[0.06em] text-[#D8B159]">
-                <span className="h-2 w-2 rounded-full bg-[#D8B159]" aria-hidden="true" />
-                <span>
-                  {isHiw
-                    ? isAr
-                      ? "٠١ · تحديد هدف التمويل"
-                      : "01 · FINANCING GOAL SELECTED"
-                    : isAr
-                      ? "01 | هدف التمويل"
-                      : "01 | Financing Goal"}
-                </span>
-              </span>
-            </div>
-            <p className="mt-2 text-lg font-extrabold text-[#F7F4EC]">
-              {activeNode.label[lang]}
-            </p>
-            <p className="mt-0.5 text-xs text-[#E6D3A3]/82">
-              {sector === "b2c"
-                ? isHiw
-                  ? isAr
-                    ? "مسار تمويل الأفراد · مراجعة مبدئية للملف"
-                    : "Individual financing track · Initial file review"
-                  : isAr
-                    ? "تمويل الأفراد | مراجعة الطلب"
-                    : "Individual Financing | Application Review"
-                : isHiw
-                  ? isAr
-                    ? "مسار تمويل الشركات · مراجعة مبدئية للملف"
-                    : "Business financing track · Initial file review"
-                  : isAr
-                    ? "تمويل الشركات | مراجعة الطلب"
-                    : "Business Financing | Application Review"}
-            </p>
-          </div>
+        {/* MOBILE (< 768px) HORIZONTAL ORBITAL FLOW SVG — DESKTOP-PARITY ENGINE (560x280) */}
+        <div dir="ltr" className="relative z-10 md:hidden">
+          <svg
+            viewBox="0 0 560 280"
+            role="img"
+            aria-label={
+              isAr
+                ? `رسم حركي يوضح مراجعة ملف ${activeNode.label.ar} مع Money Makers حتى قرار البنك`
+                : `Animated financing journey diagram routing ${activeNode.label.en} through Money Makers File Review to Bank Decision`
+            }
+            className="h-auto w-full"
+          >
+            <defs>
+              <linearGradient
+                id={`${goldStrokeId}-m`}
+                x1="0%"
+                y1="0%"
+                x2="100%"
+                y2="0%"
+              >
+                <stop offset="0%" stopColor="#A87C22" />
+                <stop offset="50%" stopColor="#F5E6B8" />
+                <stop offset="100%" stopColor="#D8B159" />
+              </linearGradient>
+              <radialGradient id={`${obsidianCoreId}-m`} cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stopColor="#241D11" />
+                <stop offset="100%" stopColor="#050504" />
+              </radialGradient>
+              <filter
+                id={`${glowFilterId}-m`}
+                x="-25%"
+                y="-25%"
+                width="150%"
+                height="150%"
+              >
+                <feGaussianBlur stdDeviation="3" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
 
-          {/* Animated Vertical Golden Connector 1 -> 2 */}
-          <div className="relative mx-auto flex h-10 w-8 items-center justify-center" aria-hidden="true">
-            <div className="h-full w-[2px] bg-gradient-to-b from-[#D8B159] via-[#E6D3A3]/60 to-[#D8B159]" />
-            {animateMotionActive && (
-              <motion.span
-                className="absolute h-2.5 w-2.5 rounded-full bg-[#F7F4EC] shadow-[0_0_10px_#D8B159]"
-                animate={{ y: [-14, 14], opacity: [0.2, 1, 0.2] }}
-                transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-              />
-            )}
-          </div>
+            {/* Subtle Technical Grid Lines */}
+            <g stroke="#2A2518" strokeWidth="0.7" opacity="0.45">
+              <line x1="0" y1="68" x2="560" y2="68" strokeDasharray="4 7" />
+              <line x1="0" y1="140" x2="560" y2="140" strokeDasharray="4 7" />
+              <line x1="0" y1="212" x2="560" y2="212" strokeDasharray="4 7" />
+            </g>
 
-          {/* Node 2: Money Makers File Review | 4 Checks */}
-          <div className="rounded-2xl border-2 border-[#D8B159]/75 bg-gradient-to-b from-[#1E180D] via-[#12100B] to-[#0B0A08] p-4 shadow-[0_18px_48px_rgba(216,177,89,0.14)]">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-[0.04em] text-[#E6D3A3]">
-                <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[#D8B159]" aria-hidden="true" />
-                <span>
-                  {isHiw
-                    ? isAr
-                      ? "٠٢ · مراجعة الملف مع Money Makers | ٤ نقاط للمراجعة"
-                      : "02 · MONEY MAKERS FILE REVIEW | 4 CHECKS"
-                    : isAr
-                      ? "مراجعة الملف مع Money Makers | 4 نقاط أساسية"
-                      : "Money Makers File Review | 4 Checks"}
-                </span>
-              </span>
-            </div>
-            <p className="mt-1.5 text-sm font-bold text-[#F7F4EC]">
-              {isHiw
-                ? isAr
-                  ? "مراجعة المستندات والقدرة على السداد"
-                  : "Document Review & Repayment Capacity Assessment"
-                : isAr
-                  ? "مراجعة وضعك المالي وقدرتك على السداد"
-                  : "Reviewing Your Profile and Repayment Capacity"}
-            </p>
+            {/* Inactive Paths */}
+            {nodes.map((node, idx) => {
+              const mCy = idx === 0 ? 52 : idx === 1 ? 140 : 228;
+              const mPath =
+                idx === 1
+                  ? "M 166 140 L 234 140"
+                  : `M 166 ${mCy} C 204 ${mCy}, 212 140, 234 140`;
+              return (
+                <path
+                  key={`m-bg-${node.id}`}
+                  d={mPath}
+                  fill="none"
+                  stroke={idx === selectedIdx ? "#4A3916" : "#2A2518"}
+                  strokeWidth={idx === selectedIdx ? "2.6" : "1.3"}
+                />
+              );
+            })}
+            <path d="M 334 140 L 404 140" fill="none" stroke="#2A2518" strokeWidth="2.6" />
 
-            {/* 4 Golden Check Chips */}
-            <div className="mt-3 grid grid-cols-2 gap-2">
-              {vaultPips.map((pip, idx) => (
-                <div
-                  key={pip.id}
-                  className="flex items-start gap-2 rounded-xl border border-[#D8B159]/40 bg-[#0A0907]/90 px-3 py-2.5"
+            {/* Active Luminous Input & Output Paths */}
+            {(() => {
+              const mCy = selectedIdx === 0 ? 52 : selectedIdx === 1 ? 140 : 228;
+              const mInPath =
+                selectedIdx === 1
+                  ? "M 166 140 L 234 140"
+                  : `M 166 ${mCy} C 204 ${mCy}, 212 140, 234 140`;
+              const mOutPath = "M 334 140 L 404 140";
+              return (
+                <>
+                  <motion.path
+                    key={`m-active-${sector}-${activeNode.id}`}
+                    d={mInPath}
+                    fill="none"
+                    stroke={`url(#${goldStrokeId}-m)`}
+                    strokeWidth="2.8"
+                    strokeLinecap="round"
+                    filter={`url(#${glowFilterId}-m)`}
+                    initial={{ pathLength: prefersReduced ? 1 : 0 }}
+                    animate={{ pathLength: 1 }}
+                    transition={{ duration: 0.65, ease: "easeOut" }}
+                  />
+                  <motion.path
+                    key={`m-out-${sector}-${activeNode.id}`}
+                    d={mOutPath}
+                    fill="none"
+                    stroke={`url(#${goldStrokeId}-m)`}
+                    strokeWidth="2.8"
+                    strokeLinecap="round"
+                    filter={`url(#${glowFilterId}-m)`}
+                    initial={{ pathLength: prefersReduced ? 1 : 0 }}
+                    animate={{ pathLength: 1 }}
+                    transition={{ duration: 0.65, delay: 0.18, ease: "easeOut" }}
+                  />
+                  {animateMotionActive && (
+                    <>
+                      <circle r="4.5" fill="#F7F4EC" filter={`url(#${glowFilterId}-m)`}>
+                        <animateMotion dur="2.1s" repeatCount="indefinite" path={mInPath} />
+                      </circle>
+                      <circle r="4.5" fill="#D8B159" filter={`url(#${glowFilterId}-m)`}>
+                        <animateMotion
+                          dur="1.8s"
+                          begin="0.4s"
+                          repeatCount="indefinite"
+                          path={mOutPath}
+                        />
+                      </circle>
+                    </>
+                  )}
+                </>
+              );
+            })()}
+
+            {/* Left: 3 Selectable Goal Nodes */}
+            {nodes.map((node, idx) => {
+              const active = idx === selectedIdx;
+              const mCy = idx === 0 ? 52 : idx === 1 ? 140 : 228;
+              return (
+                <g
+                  key={`m-node-${node.id}`}
+                  onClick={() => setSelectedIdx(idx)}
+                  style={{ cursor: "pointer" }}
                 >
-                  <motion.span
-                    className="mt-1 h-2 w-2 shrink-0 rounded-full bg-[#D8B159]"
+                  <rect
+                    x="6"
+                    y={mCy - 26}
+                    width="160"
+                    height="52"
+                    rx="12"
+                    fill={active ? "#241D11" : "#12100C"}
+                    stroke={active ? "#D8B159" : "#2A2518"}
+                    strokeWidth={active ? "1.8" : "1.1"}
+                  />
+                  <circle cx="17" cy={mCy} r="3.8" fill={active ? "#D8B159" : "#4A3916"} />
+                  <text
+                    x="26"
+                    y={mCy - 3}
+                    fill="#F7F4EC"
+                    fontSize={node.label[lang].length > 16 ? "9.4" : "10.8"}
+                    fontWeight="700"
+                  >
+                    {node.label[lang]}
+                  </text>
+                  <text
+                    x="26"
+                    y={mCy + 13}
+                    fill={active ? "#D8B159" : "#B5AA92"}
+                    fontSize="9"
+                    fontWeight="600"
+                  >
+                    {node.sub[lang]}
+                  </text>
+                </g>
+              );
+            })}
+
+            {/* Dotted Leaders + 4 Orbiting Check Pips */}
+            {vaultPips.map((pip, idx) => {
+              const mBox =
+                idx === 0
+                  ? { rx: 172, ry: 12, rw: 112, ax: 262, ay: 98, isTop: true }
+                  : idx === 1
+                    ? { rx: 292, ry: 12, rw: 112, ax: 306, ay: 98, isTop: true }
+                    : idx === 2
+                      ? { rx: 168, ry: 242, rw: 120, ax: 262, ay: 182, isTop: false }
+                      : { rx: 294, ry: 242, rw: 164, ax: 306, ay: 182, isTop: false };
+              return (
+                <g key={`m-pip-${pip.id}`}>
+                  <line
+                    x1={mBox.rx + mBox.rw / 2}
+                    y1={mBox.isTop ? mBox.ry + 26 : mBox.ry}
+                    x2={mBox.ax}
+                    y2={mBox.ay}
+                    stroke="#D8B159"
+                    strokeOpacity="0.32"
+                    strokeWidth="1.1"
+                    strokeDasharray="3 4"
+                  />
+                  <rect
+                    x={mBox.rx}
+                    y={mBox.ry}
+                    width={mBox.rw}
+                    height="26"
+                    rx="13"
+                    fill="#12100C"
+                    stroke="#D8B159"
+                    strokeOpacity="0.6"
+                    strokeWidth="1.1"
+                  />
+                  <motion.circle
+                    cx={mBox.rx + 12}
+                    cy={mBox.ry + 13}
+                    r="3.2"
+                    fill="#D8B159"
                     animate={
                       animateMotionActive
-                        ? { opacity: [0.45, 1, 0.45], scale: [0.9, 1.25, 0.9] }
+                        ? { opacity: [0.4, 1, 0.4], scale: [0.9, 1.2, 0.9] }
                         : { opacity: 1, scale: 1 }
                     }
-                    transition={{
-                      repeat: Infinity,
-                      duration: 2,
-                      delay: idx * 0.4,
-                    }}
-                    aria-hidden="true"
+                    transition={{ repeat: Infinity, duration: 2, delay: idx * 0.45 }}
                   />
-                  <span className="text-[11px] font-bold leading-snug text-[#F7F4EC]">
+                  <text
+                    x={mBox.rx + mBox.rw / 2 + 5}
+                    y={mBox.ry + 16.5}
+                    textAnchor="middle"
+                    fill="#F7F4EC"
+                    fontSize={isAr && pip.id === "dbr" ? "8.2" : "9.5"}
+                    fontWeight="700"
+                  >
                     {pip.label[lang]}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
+                  </text>
+                </g>
+              );
+            })}
 
-          {/* Animated Vertical Golden Connector 2 -> 3 */}
-          <div className="relative mx-auto flex h-10 w-8 items-center justify-center" aria-hidden="true">
-            <div className="h-full w-[2px] bg-gradient-to-b from-[#D8B159] via-[#E6D3A3]/60 to-[#D8B159]" />
-            {animateMotionActive && (
-              <motion.span
-                className="absolute h-2.5 w-2.5 rounded-full bg-[#D8B159] shadow-[0_0_10px_#D8B159]"
-                animate={{ y: [-14, 14], opacity: [0.2, 1, 0.2] }}
-                transition={{ duration: 1.5, delay: 0.45, repeat: Infinity, ease: "easeInOut" }}
+            {/* Center: Orbiting Money Makers File Review Core */}
+            <g transform="translate(284 140)">
+              <motion.circle
+                r="50"
+                fill="none"
+                stroke="#2A2518"
+                strokeWidth="1.4"
+                strokeDasharray="5 5"
+                animate={animateMotionActive ? { rotate: 360 } : { rotate: 0 }}
+                transition={{ repeat: Infinity, duration: 24, ease: "linear" }}
               />
-            )}
-          </div>
+              <motion.circle
+                r="42"
+                fill="none"
+                stroke={`url(#${goldStrokeId}-m)`}
+                strokeWidth="2.1"
+                strokeDasharray="65 22 32 22"
+                animate={animateMotionActive ? { rotate: -360 } : { rotate: 0 }}
+                transition={{ repeat: Infinity, duration: 16, ease: "linear" }}
+              />
+              <circle
+                r="34"
+                fill={`url(#${obsidianCoreId}-m)`}
+                stroke="#D8B159"
+                strokeWidth="1.3"
+              />
+              <text
+                x="0"
+                y="-4"
+                textAnchor="middle"
+                fill="#D8B159"
+                fontSize="7.4"
+                fontWeight="800"
+                letterSpacing="0.4"
+              >
+                MONEY MAKERS
+              </text>
+              <text
+                x="0"
+                y="10"
+                textAnchor="middle"
+                fill="#F7F4EC"
+                fontSize="8.2"
+                fontWeight="600"
+              >
+                {isAr ? "مراجعة الملف" : "File Review"}
+              </text>
+            </g>
 
-          {/* Node 3: Bank Submission */}
-          <div className="rounded-2xl border border-[#D8B159]/55 bg-[#16130C] p-4">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-[0.04em] text-[#D8B159]">
-                <Landmark className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                <span>
-                  {isHiw
-                    ? isAr
-                      ? "٠٣ · تقديم الطلب للبنك | القرار النهائي للبنك"
-                      : "03 · BANK SUBMISSION | BANK MAKES THE FINAL DECISION"
-                    : isAr
-                      ? "التقديم للبنك | القرار النهائي للبنك"
-                      : "Bank Submission | Final Decision by the Bank"}
-                </span>
-              </span>
-            </div>
-            <p className="mt-2 text-base font-extrabold text-[#F7F4EC]">
-              {isHiw
-                ? isAr
-                  ? "تنسيق تقديم الطلب ومتابعته"
-                  : "Coordinated Application Submission & Follow-Up"
-                : isAr
-                  ? "من تقديم الملف لحد قرار البنك"
-                  : "From Application to Bank Decision"}
-            </p>
-          </div>
-
-          {/* Direct 1-Tap Mobile Guided Check CTA */}
-          <motion.button
-            type="button"
-            whileTap={{ scale: 0.97 }}
-            onClick={() => openJourneyModal(sector === "b2c" ? "B2C" : "B2B")}
-            className="atelier-gold-shimmer mt-4 inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#CFA349] via-[#E6D3A3] to-[#D8B159] px-5 text-xs font-extrabold text-[#050504] shadow-[0_10px_28px_rgba(216,177,89,0.28)] transition-shadow hover:shadow-[0_12px_32px_rgba(216,177,89,0.42)]"
-          >
-            <span className="relative z-10">
-              {isAr
-                ? "ابدأ وحدد احتياجك للتمويل"
-                : "Start Your 30-Second Financing Guide"}
-            </span>
-            <ArrowRight className="relative z-10 h-4 w-4 rtl:rotate-180" aria-hidden="true" />
-          </motion.button>
+            {/* Right: Bank Submission Node */}
+            <g>
+              <rect
+                x="404"
+                y="78"
+                width="148"
+                height="124"
+                rx="15"
+                fill="#16130C"
+                stroke="#D8B159"
+                strokeWidth="1.8"
+              />
+              <text
+                x="478"
+                y="104"
+                textAnchor="middle"
+                fill="#D8B159"
+                fontSize="9.2"
+                fontWeight="700"
+                letterSpacing="0.5"
+              >
+                {isHiw
+                  ? isAr
+                    ? "تقديم الطلب للبنك"
+                    : "BANK SUBMISSION"
+                  : isAr
+                    ? "التقديم للبنك"
+                    : "Bank Submission"}
+              </text>
+              <text
+                x="478"
+                y="128"
+                textAnchor="middle"
+                fill="#F7F4EC"
+                fontSize="11"
+                fontWeight="800"
+              >
+                {isHiw
+                  ? isAr
+                    ? "تنسيق تقديم الطلب"
+                    : "Coordinated Submission"
+                  : isAr
+                    ? "من تقديم الملف"
+                    : "From Application"}
+              </text>
+              <text
+                x="478"
+                y="144"
+                textAnchor="middle"
+                fill="#F7F4EC"
+                fontSize="11"
+                fontWeight="800"
+              >
+                {isHiw
+                  ? isAr
+                    ? "ومتابعته"
+                    : "& Follow-Up"
+                  : isAr
+                    ? "لحد قرار البنك"
+                    : "to Bank Decision"}
+              </text>
+              <rect
+                x="412"
+                y="162"
+                width="132"
+                height="24"
+                rx="12"
+                fill="#050504"
+                stroke="#2A2518"
+              />
+              <text
+                x="478"
+                y="177.5"
+                textAnchor="middle"
+                fill="#E6D3A3"
+                fontSize={isAr ? "9.2" : "8.2"}
+                fontWeight="600"
+              >
+                {isHiw
+                  ? isAr
+                    ? "القرار النهائي للبنك"
+                    : "Bank Makes Final Decision"
+                  : isAr
+                    ? "القرار النهائي للبنك"
+                    : "Final Decision by the Bank"}
+              </text>
+            </g>
+          </svg>
         </div>
 
-        {/* DESKTOP (>= 768px) HORIZONTAL 920x340 SVG ENGINE + 3-STEP SUMMARY STRIP */}
-        <div className="hidden md:block">
-          <div dir="ltr">
+        {/* DESKTOP (>= 768px) HORIZONTAL 920x340 SVG ENGINE */}
+        <div dir="ltr" className="relative z-10 hidden md:block">
             <svg
               viewBox="0 0 920 340"
               role="img"
@@ -890,10 +1088,10 @@ export function MotionGraphicsFlow({
                 </text>
               </g>
             </svg>
-          </div>
+        </div>
 
-          {/* Desktop 3-Step Summary Strip & Guided CTA */}
-          <div className="relative z-10 mt-5 grid grid-cols-3 gap-4 border-t border-[#2A2518] pt-5">
+        {/* Unified Responsive 3-Step Summary Strip & Guided CTA (Desktop & Mobile) */}
+        <div className="relative z-10 mt-4 grid grid-cols-1 gap-3 border-t border-[#2A2518] pt-4 sm:mt-5 sm:grid-cols-3 sm:gap-4 sm:pt-5">
             <div className="rounded-xl border border-[#2A2518] bg-[#12100C]/90 p-3.5">
               <p className="text-[11px] font-bold text-[#D8B159]">
                 {isHiw
@@ -969,13 +1167,13 @@ export function MotionGraphicsFlow({
             </div>
           </div>
 
-          <div className="relative z-10 mt-5 flex justify-end">
+          <div className="relative z-10 mt-4 flex justify-end sm:mt-5">
             <motion.button
               type="button"
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.97 }}
               onClick={() => openJourneyModal(sector === "b2c" ? "B2C" : "B2B")}
-              className="atelier-gold-shimmer inline-flex min-h-[46px] cursor-pointer items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#CFA349] via-[#E6D3A3] to-[#D8B159] px-6 text-xs font-extrabold text-[#050504] shadow-[0_10px_28px_rgba(216,177,89,0.28)] transition-shadow hover:shadow-[0_12px_32px_rgba(216,177,89,0.42)]"
+              className="atelier-gold-shimmer inline-flex min-h-[46px] w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#CFA349] via-[#E6D3A3] to-[#D8B159] px-6 text-xs font-extrabold text-[#050504] shadow-[0_10px_28px_rgba(216,177,89,0.28)] transition-shadow hover:shadow-[0_12px_32px_rgba(216,177,89,0.42)] sm:w-auto"
             >
               <span className="relative z-10">
                 {isAr
@@ -985,7 +1183,6 @@ export function MotionGraphicsFlow({
               <ArrowRight className="relative z-10 h-4 w-4 rtl:rotate-180" aria-hidden="true" />
             </motion.button>
           </div>
-        </div>
       </div>
 
       {/* Directly Below: Visual "Applying Independently vs. With Money Makers" Animated Split Graphic */}

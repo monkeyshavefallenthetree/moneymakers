@@ -159,19 +159,19 @@ export default function AboutPage() {
             </h2>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-5">
             {CORE_PILLARS.map((pillar) => (
               <div
                 key={pillar.index}
-                className="rounded-2xl border border-[#544117]/20 bg-[#F4EFE6] p-6 shadow-[0_12px_30px_rgba(6,6,5,0.05)]"
+                className="rounded-2xl border border-[#544117]/20 bg-[#F4EFE6] p-4 shadow-[0_12px_30px_rgba(6,6,5,0.05)] last:col-span-2 sm:p-6 lg:last:col-span-1"
               >
-                <span className="font-serif italic text-3xl font-semibold text-[#544117]">
+                <span className="font-serif italic text-2xl font-semibold text-[#544117] sm:text-3xl">
                   {lang === "ar" ? pillar.arIndex : pillar.index}
                 </span>
-                <h3 className="mt-4 text-lg font-bold text-[#0B0A08]">
+                <h3 className="mt-3 text-base font-bold text-[#0B0A08] sm:mt-4 sm:text-lg">
                   {pillar.title[lang]}
                 </h3>
-                <p className="mt-2.5 text-xs leading-relaxed text-[#403314]">
+                <p className="mt-2 text-xs leading-relaxed text-[#403314] sm:mt-2.5">
                   {pillar.body[lang]}
                 </p>
               </div>

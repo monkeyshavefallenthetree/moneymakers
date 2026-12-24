@@ -81,23 +81,23 @@ export function HowItWorksView() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
             {FOUR_STEPS.map((st) => (
               <div
                 key={st.num}
-                className="flex flex-col justify-between gap-4 rounded-2xl border border-[#2A2518] bg-[#12100C] p-6"
+                className="flex flex-col justify-between gap-3 rounded-2xl border border-[#2A2518] bg-[#12100C] p-4 sm:gap-4 sm:p-6"
               >
-                <div className="space-y-3">
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#D8B159]/50 bg-[#16130C] text-xs font-bold text-[#D8B159] mm-tabular">
+                <div className="space-y-2.5 sm:space-y-3">
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#D8B159]/50 bg-[#16130C] text-xs font-bold text-[#D8B159] mm-tabular sm:h-10 sm:w-10">
                     {isAr ? st.arNum : st.num}
                   </span>
-                  <h3 className="font-display text-xl font-bold text-[#F7F4EC]">
+                  <h3 className="font-display text-base font-bold leading-snug text-[#F7F4EC] sm:text-xl">
                     {st.title[lang]}
                   </h3>
-                  <p className="text-xs font-semibold text-[#D8B159]">
+                  <p className="text-[11px] font-semibold leading-snug text-[#D8B159] sm:text-xs">
                     {st.short[lang]}
                   </p>
-                  <p className="text-sm leading-relaxed text-[#B5AA92]">
+                  <p className="text-xs leading-relaxed text-[#B5AA92] sm:text-sm">
                     {st.detail[lang]}
                   </p>
                 </div>

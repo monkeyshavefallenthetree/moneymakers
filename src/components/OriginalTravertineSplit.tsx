@@ -189,17 +189,17 @@ export function OriginalTravertineSplit() {
             </LayoutGroup>
           </div>
 
-          <div className="flex flex-col gap-4 lg:min-h-[580px] lg:flex-row">
+          <div className="flex flex-col gap-3.5 lg:min-h-[580px] lg:flex-row lg:gap-4">
             {/* B2C Panel */}
             <div
               data-segment="B2C"
               data-expanded={expanded === "B2C" ? "true" : "false"}
               onMouseEnter={() => handlePanelHover("B2C")}
               onClick={() => setExpanded("B2C")}
-              className={`relative min-h-[430px] cursor-pointer flex-col justify-between overflow-hidden rounded-[28px] border bg-[#0D0C09] p-6 text-[#F5F1E6] shadow-[0_22px_60px_rgba(6,6,5,0.16)] transition-all duration-700 ease-out sm:p-8 lg:min-h-0 ${
+              className={`relative flex cursor-pointer flex-col justify-between overflow-hidden rounded-[26px] border bg-[#0D0C09] p-5 text-[#F5F1E6] shadow-[0_22px_60px_rgba(6,6,5,0.16)] transition-all duration-700 ease-out sm:p-8 lg:min-h-0 lg:rounded-[28px] ${
                 expanded === "B2C"
-                  ? "flex border-[#D8B159]/75 ring-1 ring-[#D8B159]/45 lg:flex-[1.65]"
-                  : "hidden border-[#0B0A08]/15 opacity-92 lg:flex lg:flex-[0.78]"
+                  ? "min-h-[410px] border-[#D8B159]/75 ring-1 ring-[#D8B159]/45 lg:flex-[1.65]"
+                  : "min-h-[124px] border-[#0B0A08]/15 opacity-92 lg:flex-[0.78]"
               }`}
             >
               <Image
@@ -218,14 +218,14 @@ export function OriginalTravertineSplit() {
                 className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#060605]/95 via-[#060605]/65 to-[#060605]/38"
               />
 
-              {/* Top Header + Vignette Photo */}
-              <div className="relative z-10 flex items-start justify-between gap-4">
-                <div>
+              {/* Top Header + Vignette Photo (Visible on Both Desktop & Mobile) */}
+              <div className="relative z-10 flex items-start justify-between gap-3 sm:gap-4">
+                <div className="min-w-0">
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-[#D8B159] px-3 py-1 text-[11px] font-bold text-[#060605]">
                     <User className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>{lang === "ar" ? "الأفراد (6)" : "Individuals (6)"}</span>
                   </span>
-                  <h3 className="mt-3 text-2xl font-bold text-[#F5F1E6] sm:text-3xl">
+                  <h3 className="mt-2.5 text-xl font-bold text-[#F5F1E6] sm:mt-3 sm:text-3xl">
                     {lang === "ar"
                       ? "خيارات تمويل تناسب ظروف مالية مختلفة"
                       : "Financing Options for Different Financial Profiles"}
@@ -233,7 +233,7 @@ export function OriginalTravertineSplit() {
                 </div>
 
                 {/* Inset architectural vignette */}
-                <div className="relative hidden h-20 w-28 shrink-0 overflow-hidden rounded-2xl border border-[#D8B159]/45 sm:block">
+                <div className="relative h-14 w-20 shrink-0 overflow-hidden rounded-xl border border-[#D8B159]/45 sm:h-20 sm:w-28 sm:rounded-2xl">
                   <Image
                     src="/images/mg-mortgage-blueprint.jpg"
                     alt={
@@ -242,14 +242,18 @@ export function OriginalTravertineSplit() {
                         : "Architectural residential mortgage blueprint"
                     }
                     fill
-                    sizes="112px"
+                    sizes="(max-width: 640px) 80px, 112px"
                     className="object-cover"
                   />
                 </div>
               </div>
 
-              {/* 6 B2C Persona Interactive Chips */}
-              <div className="relative z-10 mt-6">
+              {/* 6 B2C Persona Interactive Chips (2-Column Desktop Parity Grid on Mobile Too!) */}
+              <div
+                className={`relative z-10 mt-5 sm:mt-6 ${
+                  expanded === "B2C" ? "block" : "hidden lg:block"
+                }`}
+              >
                 <p className="text-xs font-semibold tracking-[0.04em] text-[#E6D3A3]">
                   {lang === "ar"
                     ? "اختار الحالة الأقرب ليك عشان تعرف متطلبات التقديم."
@@ -257,7 +261,7 @@ export function OriginalTravertineSplit() {
                 </p>
                 <div
                   className={`mt-3 grid gap-2 ${
-                    expanded === "B2C" ? "grid-cols-1 sm:grid-cols-2" : "grid-cols-1"
+                    expanded === "B2C" ? "grid-cols-2" : "grid-cols-1"
                   }`}
                 >
                   {B2C_PERSONAS.map((persona) => (
@@ -268,7 +272,7 @@ export function OriginalTravertineSplit() {
                         e.stopPropagation();
                         openPersonaChecklist(persona.specialtyId);
                       }}
-                      className="group flex min-h-[48px] cursor-pointer items-center justify-between gap-2 rounded-xl border border-[#F5F1E6]/16 bg-[#060605]/72 px-3.5 py-3 text-start text-xs font-medium leading-snug text-[#F5F1E6] backdrop-blur-md transition-all duration-250 hover:border-[#D8B159] hover:bg-[#16130C]/92 hover:shadow-[0_8px_24px_rgba(216,177,89,0.16)] active:scale-[0.985] lg:min-h-0 lg:py-2.5"
+                      className="group flex min-h-[46px] cursor-pointer items-center justify-between gap-1.5 rounded-xl border border-[#F5F1E6]/16 bg-[#060605]/74 px-2.5 py-2.5 text-start text-[11px] font-medium leading-snug text-[#F5F1E6] backdrop-blur-md transition-all duration-250 hover:border-[#D8B159] hover:bg-[#16130C]/92 hover:shadow-[0_8px_24px_rgba(216,177,89,0.16)] active:scale-[0.985] sm:gap-2 sm:px-3.5 sm:text-xs lg:min-h-0"
                     >
                       <span className="transition-colors group-hover:text-[#FFFBF0]">
                         {persona.title[lang]}
@@ -293,10 +297,10 @@ export function OriginalTravertineSplit() {
               data-expanded={expanded === "B2B" ? "true" : "false"}
               onMouseEnter={() => handlePanelHover("B2B")}
               onClick={() => setExpanded("B2B")}
-              className={`relative min-h-[430px] cursor-pointer flex-col justify-between overflow-hidden rounded-[28px] border bg-[#14110B] p-6 text-[#F5F1E6] shadow-[0_22px_60px_rgba(6,6,5,0.16)] transition-all duration-700 ease-out sm:p-8 lg:min-h-0 ${
+              className={`relative flex cursor-pointer flex-col justify-between overflow-hidden rounded-[26px] border bg-[#14110B] p-5 text-[#F5F1E6] shadow-[0_22px_60px_rgba(6,6,5,0.16)] transition-all duration-700 ease-out sm:p-8 lg:min-h-0 lg:rounded-[28px] ${
                 expanded === "B2B"
-                  ? "flex border-[#D8B159]/75 ring-1 ring-[#D8B159]/45 lg:flex-[1.65]"
-                  : "hidden border-[#0B0A08]/15 opacity-92 lg:flex lg:flex-[0.78]"
+                  ? "min-h-[410px] border-[#D8B159]/75 ring-1 ring-[#D8B159]/45 lg:flex-[1.65]"
+                  : "min-h-[124px] border-[#0B0A08]/15 opacity-92 lg:flex-[0.78]"
               }`}
             >
               <Image
@@ -315,14 +319,14 @@ export function OriginalTravertineSplit() {
                 className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#090806]/96 via-[#16130C]/70 to-[#060605]/42"
               />
 
-              {/* Top Header + Vignette Photo */}
-              <div className="relative z-10 flex items-start justify-between gap-4">
-                <div>
+              {/* Top Header + Vignette Photo (Visible on Both Desktop & Mobile) */}
+              <div className="relative z-10 flex items-start justify-between gap-3 sm:gap-4">
+                <div className="min-w-0">
                   <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D8B159]/55 bg-[#060605]/75 px-3 py-1 text-[11px] font-bold text-[#E6D3A3]">
                     <Building2 className="h-3.5 w-3.5 text-[#D8B159]" aria-hidden="true" />
                     <span>{lang === "ar" ? "الشركات (6)" : "Businesses (6)"}</span>
                   </span>
-                  <h3 className="mt-3 text-2xl font-bold text-[#F5F1E6] sm:text-3xl">
+                  <h3 className="mt-2.5 text-xl font-bold text-[#F5F1E6] sm:mt-3 sm:text-3xl">
                     {lang === "ar"
                       ? "تمويل التشغيل والمعدات والتوسعات"
                       : "Financing for Operations, Equipment and Growth"}
@@ -330,7 +334,7 @@ export function OriginalTravertineSplit() {
                 </div>
 
                 {/* Inset architectural courtyard vignette */}
-                <div className="relative hidden h-20 w-28 shrink-0 overflow-hidden rounded-2xl border border-[#D8B159]/45 sm:block">
+                <div className="relative h-14 w-20 shrink-0 overflow-hidden rounded-xl border border-[#D8B159]/45 sm:h-20 sm:w-28 sm:rounded-2xl">
                   <Image
                     src="/images/atelier-travertine-courtyard.jpg"
                     alt={
@@ -339,14 +343,18 @@ export function OriginalTravertineSplit() {
                         : "Sunlit Cairo travertine architectural colonnade"
                     }
                     fill
-                    sizes="112px"
+                    sizes="(max-width: 640px) 80px, 112px"
                     className="object-cover"
                   />
                 </div>
               </div>
 
-              {/* 6 B2B Persona Interactive Chips */}
-              <div className="relative z-10 mt-6">
+              {/* 6 B2B Persona Interactive Chips (2-Column Desktop Parity Grid on Mobile Too!) */}
+              <div
+                className={`relative z-10 mt-5 sm:mt-6 ${
+                  expanded === "B2B" ? "block" : "hidden lg:block"
+                }`}
+              >
                 <p className="text-xs font-semibold tracking-[0.04em] text-[#E6D3A3]">
                   {lang === "ar"
                     ? "اختار احتياج شركتك عشان تعرف متطلبات التقديم."
@@ -354,7 +362,7 @@ export function OriginalTravertineSplit() {
                 </p>
                 <div
                   className={`mt-3 grid gap-2 ${
-                    expanded === "B2B" ? "grid-cols-1 sm:grid-cols-2" : "grid-cols-1"
+                    expanded === "B2B" ? "grid-cols-2" : "grid-cols-1"
                   }`}
                 >
                   {B2B_PERSONAS.map((persona) => (
@@ -365,7 +373,7 @@ export function OriginalTravertineSplit() {
                         e.stopPropagation();
                         openPersonaChecklist(persona.specialtyId);
                       }}
-                      className="group flex min-h-[48px] cursor-pointer items-center justify-between gap-2 rounded-xl border border-[#F5F1E6]/18 bg-[#060605]/72 px-3.5 py-3 text-start text-xs font-medium leading-snug text-[#F5F1E6] backdrop-blur-md transition-all duration-250 hover:border-[#D8B159] hover:bg-[#0D0C09]/92 hover:shadow-[0_8px_24px_rgba(216,177,89,0.16)] active:scale-[0.985] lg:min-h-0 lg:py-2.5"
+                      className="group flex min-h-[46px] cursor-pointer items-center justify-between gap-1.5 rounded-xl border border-[#F5F1E6]/18 bg-[#060605]/74 px-2.5 py-2.5 text-start text-[11px] font-medium leading-snug text-[#F5F1E6] backdrop-blur-md transition-all duration-250 hover:border-[#D8B159] hover:bg-[#0D0C09]/92 hover:shadow-[0_8px_24px_rgba(216,177,89,0.16)] active:scale-[0.985] sm:gap-2 sm:px-3.5 sm:text-xs lg:min-h-0"
                     >
                       <span className="transition-colors group-hover:text-[#FFFBF0]">
                         {persona.title[lang]}

@@ -6,7 +6,6 @@ import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import {
   ArrowDown,
-  ArrowRight,
   ArrowUpRight,
   Building2,
   Compass,
@@ -78,31 +77,27 @@ export function ElenaHeroCollage() {
   const slideRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const [activeSlide, setActiveSlide] = useState(0);
 
-  const [isDesktop, setIsDesktop] = useState(false);
   const [prefersReduced, setPrefersReduced] = useState(false);
   const [heroPassThrough, setHeroPassThrough] = useState(false);
 
   useEffect(() => {
-    const desktopMq = window.matchMedia("(min-width: 1024px)");
     const reducedMq = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     const sync = () => {
-      setIsDesktop(desktopMq.matches);
       setPrefersReduced(reducedMq.matches);
     };
 
     sync();
-    desktopMq.addEventListener("change", sync);
     reducedMq.addEventListener("change", sync);
 
     return () => {
-      desktopMq.removeEventListener("change", sync);
       reducedMq.removeEventListener("change", sync);
     };
   }, []);
 
   const isReduced = prefersReduced;
-  const enableScrollCinema = isDesktop && !isReduced;
+  // Unified Desktop & Mobile Cinema Scroll-Dissolve into the 2x2 Showcase Grid + Centered MM Crest
+  const enableScrollCinema = !isReduced;
 
   useEffect(() => {
     let rafId = 0;
@@ -261,17 +256,6 @@ export function ElenaHeroCollage() {
     setActiveSlide((prev) => (prev === closestIdx ? prev : closestIdx));
   };
 
-  const scrollToSlide = (idx: number) => {
-    const node = slideRefs.current[idx];
-    if (!node) return;
-    setActiveSlide(idx);
-    node.scrollIntoView({
-      behavior: prefersReduced ? "auto" : "smooth",
-      inline: "center",
-      block: "nearest",
-    });
-  };
-
   return (
     <section
       ref={trackRef}
@@ -279,28 +263,28 @@ export function ElenaHeroCollage() {
       className={
         isReduced
           ? "relative bg-[#050504]"
-          : "relative bg-[#050504] lg:min-h-[240dvh]"
+          : "relative min-h-[205dvh] bg-[#050504] lg:min-h-[240dvh]"
       }
     >
-      {/* Pure-CSS Responsive Sticky Stage (Zero SSR-to-Client Height Jump) */}
+      {/* Unified Desktop & Mobile Sticky Cinema Stage */}
       <div
         className={
           isReduced
-            ? "relative min-h-[84dvh] w-full overflow-hidden bg-[#050504]"
-            : "relative min-h-[84dvh] w-full overflow-hidden bg-[#050504] lg:sticky lg:top-0 lg:h-[100dvh] lg:min-h-0 lg:overflow-hidden"
+            ? "relative min-h-[92dvh] w-full overflow-hidden bg-[#050504]"
+            : "sticky top-0 h-[100dvh] w-full overflow-hidden bg-[#050504]"
         }
       >
-        {/* Phase 2: Full Unobstructed 2x2 Showcase Grid Behind Dissolving Hero (Desktop Only) */}
+        {/* Phase 2: Full Unobstructed 2x2 Showcase Grid + Centered MM Crest Behind Dissolving Hero (Desktop & Mobile!) */}
         {!isReduced && (
           <div
             ref={quadLayerRef}
             data-elena-quad-layer=""
-            className="absolute inset-0 z-10 hidden flex-col bg-[#050504] lg:flex"
+            className="absolute inset-0 z-10 flex flex-col bg-[#050504]"
           >
-            {/* Explicit spacer clearing 73px fixed AtelierNavbar + Slim Showcase Header Strip */}
-            <div className="h-[88px] shrink-0" aria-hidden="true" />
-            <div className="flex shrink-0 items-center justify-between gap-4 px-4 pt-2 pb-3 lg:px-6">
-              <p className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.08em] text-[#D8B159] mm-tabular">
+            {/* Explicit spacer clearing fixed AtelierNavbar (mobile 2-row header + desktop 1-row header) */}
+            <div className="h-[112px] shrink-0 lg:h-[88px]" aria-hidden="true" />
+            <div className="flex shrink-0 flex-wrap items-center justify-between gap-x-4 gap-y-1 px-3 pt-1.5 pb-2.5 sm:px-4 lg:px-6 lg:pt-2 lg:pb-3">
+              <p className="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.06em] text-[#D8B159] sm:text-xs sm:tracking-[0.08em] mm-tabular">
                 <span
                   className="h-1.5 w-1.5 rounded-full bg-[#D8B159]"
                   aria-hidden="true"
@@ -310,19 +294,19 @@ export function ElenaHeroCollage() {
                   | {isAr ? "خيارات التمويل" : "Selected Financing Options"}
                 </span>
               </p>
-              <p className="text-xs font-medium text-[#E6D3A3]">
+              <p className="text-[11px] font-medium text-[#E6D3A3] sm:text-xs">
                 {isAr
                   ? "اختار نوع التمويل عشان تعرف تفاصيله والورق المطلوب."
                   : "Select an option to explore its details and requirements."}
               </p>
             </div>
 
-            {/* Unobstructed 2x2 Interactive Portfolio Grid */}
-            <div className="relative flex-1 min-h-0 px-4 pb-4 lg:px-6 lg:pb-5">
+            {/* Unobstructed 2x2 Interactive Portfolio Grid (Desktop & Mobile!) */}
+            <div className="relative flex-1 min-h-0 px-3 pb-[84px] sm:px-4 lg:px-6 lg:pb-5">
               <div className="relative h-full w-full overflow-hidden rounded-2xl">
                 <div
                   ref={quadGridRef}
-                  className="grid h-full w-full grid-cols-2 grid-rows-2 gap-3.5 will-change-transform"
+                  className="grid h-full w-full grid-cols-2 grid-rows-2 gap-2.5 will-change-transform lg:gap-3.5"
                 >
                   {QUADRANTS.map((q) => (
                     <button
@@ -336,29 +320,29 @@ export function ElenaHeroCollage() {
                         alt={q.alt[lang]}
                         fill
                         loading="lazy"
-                        sizes="48vw"
+                        sizes="(max-width: 1024px) 48vw, 48vw"
                         className="object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#050504]/85 via-[#050504]/12 to-[#050504]/22 transition-opacity duration-300 group-hover:opacity-95" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#050504]/90 via-[#050504]/18 to-[#050504]/22 transition-opacity duration-300 group-hover:opacity-95" />
                       <span
                         aria-hidden="true"
-                        className="pointer-events-none absolute inset-x-8 top-0 h-[1px] bg-gradient-to-r from-transparent via-[#D8B159]/85 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                        className="pointer-events-none absolute inset-x-6 top-0 h-[1px] bg-gradient-to-r from-transparent via-[#D8B159]/85 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100 lg:inset-x-8"
                       />
-                      <span className="absolute top-3.5 start-3.5 rounded-full border border-[#D8B159]/35 bg-[#050504]/70 px-2.5 py-0.5 text-[11px] font-bold tracking-[0.14em] text-[#E6D3A3] backdrop-blur-sm mm-tabular transition-colors group-hover:border-[#D8B159]/75">
+                      <span className="absolute top-2.5 start-2.5 rounded-full border border-[#D8B159]/35 bg-[#050504]/75 px-2 py-0.5 text-[10px] font-bold tracking-[0.12em] text-[#E6D3A3] backdrop-blur-sm mm-tabular transition-colors group-hover:border-[#D8B159]/75 lg:top-3.5 lg:start-3.5 lg:px-2.5 lg:text-[11px]">
                         {q.num}
                       </span>
-                      <div className="absolute inset-x-4 bottom-4 flex items-end justify-between gap-2">
-                        <div>
-                          <span className="inline-block rounded-full border border-[#D8B159]/45 bg-[#050504]/82 px-3 py-1 text-[11px] font-bold tracking-[0.12em] text-[#D8B159] backdrop-blur-sm">
+                      <div className="absolute inset-x-2.5 bottom-2.5 flex items-end justify-between gap-1.5 lg:inset-x-4 lg:bottom-4 lg:gap-2">
+                        <div className="min-w-0">
+                          <span className="inline-block max-w-full rounded-xl border border-[#D8B159]/45 bg-[#050504]/85 px-2.5 py-1 text-[10.5px] font-bold leading-tight tracking-[0.04em] text-[#D8B159] backdrop-blur-sm lg:rounded-full lg:px-3 lg:text-[11px]">
                             {q.tag[lang]}
                           </span>
-                          <p className="mt-1.5 text-xs font-semibold text-[#F7F4EC] mm-tabular">
+                          <p className="mt-1 text-[10.5px] font-semibold text-[#F7F4EC] mm-tabular lg:mt-1.5 lg:text-xs">
                             {q.bracket[lang]}
                           </p>
                         </div>
-                        <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#D8B159]/50 bg-[#050504]/82 text-[#F7F4EC] transition-all duration-300 group-hover:border-[#D8B159] group-hover:bg-[#D8B159] group-hover:text-[#050504] group-hover:shadow-[0_0_18px_rgba(216,177,89,0.45)]">
+                        <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#D8B159]/50 bg-[#050504]/82 text-[#F7F4EC] transition-all duration-300 group-hover:border-[#D8B159] group-hover:bg-[#D8B159] group-hover:text-[#050504] group-hover:shadow-[0_0_18px_rgba(216,177,89,0.45)] lg:h-9 lg:w-9">
                           <ArrowUpRight
-                            className={`h-4 w-4 transition-transform duration-300 ${
+                            className={`h-3.5 w-3.5 transition-transform duration-300 lg:h-4 lg:w-4 ${
                               isAr
                                 ? "-scale-x-100 group-hover:-translate-x-0.5 group-hover:-translate-y-0.5"
                                 : "group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
@@ -371,14 +355,14 @@ export function ElenaHeroCollage() {
                   ))}
                 </div>
 
-                {/* Minimal 52x52 Circular MM Crest Seated Inside the 4-Corner Gap Once Hero Dissolves */}
+                {/* Minimal Circular MM Crest Seated Inside the 4-Corner Gap Once Hero Dissolves */}
                 <div
                   ref={crestRef}
                   data-elena-crest=""
                   aria-hidden="true"
-                  className="pointer-events-none absolute top-1/2 left-1/2 z-20 flex h-[52px] w-[52px] items-center justify-center rounded-full border border-[#D8B159]/55 bg-[#050504] shadow-[0_0_0_5px_#050504,0_10px_28px_rgba(0,0,0,0.85)] will-change-transform"
+                  className="pointer-events-none absolute top-1/2 left-1/2 z-20 flex h-[44px] w-[44px] items-center justify-center rounded-full border border-[#D8B159]/55 bg-[#050504] shadow-[0_0_0_4px_#050504,0_10px_28px_rgba(0,0,0,0.85)] will-change-transform lg:h-[52px] lg:w-[52px] lg:shadow-[0_0_0_5px_#050504,0_10px_28px_rgba(0,0,0,0.85)]"
                 >
-                  <span className="font-display text-xs font-extrabold tracking-[0.14em] text-[#D8B159]">
+                  <span className="font-display text-[11px] font-extrabold tracking-[0.14em] text-[#D8B159] lg:text-xs">
                     MM
                   </span>
                 </div>
@@ -387,14 +371,14 @@ export function ElenaHeroCollage() {
           </div>
         )}
 
-        {/* Phase 1: Full-Bleed Cinema Hero Frame (Shrinks & Dissolves Cleanly to Opacity 0 by p = 0.44) */}
+        {/* Phase 1: Full-Bleed Cinema Hero Frame (Shrinks & Dissolves Cleanly to Opacity 0 by p = 0.44 on Both Desktop & Mobile) */}
         <div
           ref={heroFrameRef}
           data-elena-hero-frame=""
-          className={`relative z-20 flex min-h-[84dvh] w-full flex-col justify-end overflow-hidden bg-[#050504] ${
+          className={`relative z-20 flex h-full w-full flex-col justify-end overflow-hidden bg-[#050504] ${
             isReduced
-              ? ""
-              : "lg:h-full lg:min-h-0 lg:border lg:border-[#D8B159]/25 lg:shadow-[0_32px_100px_rgba(0,0,0,0.88)] lg:will-change-transform"
+              ? "min-h-[92dvh]"
+              : "border border-[#D8B159]/25 shadow-[0_32px_100px_rgba(0,0,0,0.88)] will-change-transform"
           }`}
         >
           {/* THE SINGLE LCP HIGH-PRIORITY IMAGE ON HOME */}
@@ -413,22 +397,22 @@ export function ElenaHeroCollage() {
           />
 
           {/* Cinematic Vignette for High-Contrast Typography */}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#050504]/90 via-[#050504]/25 to-[#050504]/38" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#050504]/80 via-[#050504]/18 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#050504]/92 via-[#050504]/30 to-[#050504]/42" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#050504]/82 via-[#050504]/22 to-transparent" />
 
           {/* Editorial Overlay (Fades Out Completely by 18% Scroll Before Frame Shrinks) */}
           <div
             ref={heroTextRef}
-            className="relative z-10 mx-auto flex w-full max-w-[90rem] flex-1 flex-col justify-end px-4 pb-8 pt-24 sm:px-6 sm:pb-14 sm:pt-28 lg:px-10"
+            className="relative z-10 mx-auto flex w-full max-w-[90rem] flex-1 flex-col justify-end px-4 pb-[94px] pt-32 sm:px-6 sm:pb-24 sm:pt-32 lg:px-10 lg:pb-14 lg:pt-28"
           >
-            <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end lg:gap-8">
+            <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end lg:gap-8">
               {/* Left Monumental 3-Line Display H1 */}
-              <div className="max-w-3xl space-y-4 sm:space-y-5">
+              <div className="max-w-3xl space-y-3.5 sm:space-y-5">
                 <motion.p
                   initial={{ opacity: 0, y: 14 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.55, delay: 0.06, ease: HERO_EASE }}
-                  className="inline-flex max-w-full items-center gap-2 rounded-full border border-[#D8B159]/40 bg-[#050504]/75 px-3 py-1.5 text-[11px] font-semibold tracking-[0.04em] text-[#E6D3A3] backdrop-blur-md sm:whitespace-nowrap sm:px-3.5 sm:text-xs sm:tracking-[0.06em]"
+                  className="inline-flex max-w-full items-center gap-2 rounded-full border border-[#D8B159]/40 bg-[#050504]/75 px-3 py-1.5 text-[10.5px] font-semibold tracking-[0.04em] text-[#E6D3A3] backdrop-blur-md sm:whitespace-nowrap sm:px-3.5 sm:text-xs sm:tracking-[0.06em]"
                 >
                   <span
                     className="atelier-beacon-pulse h-1.5 w-1.5 shrink-0 rounded-full bg-[#D8B159]"
@@ -441,7 +425,7 @@ export function ElenaHeroCollage() {
                   </span>
                 </motion.p>
 
-                <h1 className="font-display text-[2.25rem] font-bold leading-[1.04] text-[#F7F4EC] sm:text-5xl lg:text-[clamp(3.15rem,5.4vw,4.95rem)]">
+                <h1 className="font-display text-[2.35rem] font-bold leading-[1.03] text-[#F7F4EC] sm:text-5xl lg:text-[clamp(3.15rem,5.4vw,4.95rem)]">
                   {isAr ? (
                     <>
                       <motion.span
@@ -507,13 +491,13 @@ export function ElenaHeroCollage() {
                   initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.55, delay: 0.38, ease: HERO_EASE }}
-                  className="flex flex-wrap items-center gap-2.5 pt-1 sm:gap-3"
+                  className="flex flex-wrap items-center gap-2.5 pt-0.5 sm:gap-3"
                 >
                   <button
                     type="button"
                     tabIndex={heroPassThrough ? -1 : undefined}
                     onClick={() => openCallbackModal()}
-                    className="atelier-gold-shimmer inline-flex min-h-12 cursor-pointer items-center gap-2.5 rounded-full bg-[#F7F4EC] px-5 text-sm font-bold text-[#050504] shadow-[0_12px_36px_rgba(216,177,89,0.28)] transition-all duration-300 hover:scale-[1.025] hover:bg-[#D8B159] hover:shadow-[0_14px_40px_rgba(216,177,89,0.44)] active:scale-[0.98] sm:px-6"
+                    className="atelier-gold-shimmer inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full bg-[#F7F4EC] px-4 text-xs font-bold text-[#050504] shadow-[0_12px_36px_rgba(216,177,89,0.28)] transition-all duration-300 hover:scale-[1.025] hover:bg-[#D8B159] hover:shadow-[0_14px_40px_rgba(216,177,89,0.44)] active:scale-[0.98] sm:min-h-12 sm:gap-2.5 sm:px-6 sm:text-sm"
                   >
                     <span
                       className="relative z-10 h-2 w-2 rounded-full bg-[#050504]"
@@ -527,7 +511,7 @@ export function ElenaHeroCollage() {
                   <Link
                     href="/financing-solutions"
                     tabIndex={heroPassThrough ? -1 : undefined}
-                    className="group inline-flex min-h-12 items-center gap-2 rounded-full border border-[#D8B159]/45 bg-[#050504]/75 px-5 text-sm font-semibold text-[#F7F4EC] backdrop-blur-md transition-all duration-300 hover:border-[#D8B159] hover:bg-[#241D11] hover:shadow-[0_0_24px_rgba(216,177,89,0.18)]"
+                    className="group inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[#D8B159]/45 bg-[#050504]/75 px-4 text-xs font-semibold text-[#F7F4EC] backdrop-blur-md transition-all duration-300 hover:border-[#D8B159] hover:bg-[#241D11] hover:shadow-[0_0_24px_rgba(216,177,89,0.18)] sm:min-h-12 sm:gap-2 sm:px-5 sm:text-sm"
                   >
                     <span>
                       {isAr ? "اعرف خيارات التمويل" : "Explore Financing Options"}
@@ -543,37 +527,39 @@ export function ElenaHeroCollage() {
                   </Link>
                 </motion.div>
 
-                {/* Mobile (< 1024px) 2-Tap Quick-Start Strip into 30s Guided Customer Journey */}
+                {/* Compact Quick-Start Strip into 30s Guided Customer Journey (< 1024px) */}
                 <motion.div
                   initial={{ opacity: 0, y: 14 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.52, delay: 0.44, ease: HERO_EASE }}
-                  className="mt-2 rounded-2xl border border-[#D8B159]/35 bg-[#050504]/84 p-3 shadow-[0_14px_38px_rgba(0,0,0,0.65)] backdrop-blur-xl lg:hidden"
+                  className="rounded-2xl border border-[#D8B159]/30 bg-[#050504]/78 p-2.5 shadow-[0_14px_38px_rgba(0,0,0,0.65)] backdrop-blur-xl lg:hidden"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#E6D3A3]">
+                    <span className="inline-flex items-center gap-1.5 text-[10.5px] font-bold text-[#E6D3A3]">
                       <Compass className="h-3.5 w-3.5 shrink-0 text-[#D8B159]" aria-hidden="true" />
                       <span>
                         {isAr ? "بتدور على تمويل ليك ولا لشركتك؟" : "Who are you financing for?"}
                       </span>
                     </span>
-                    <span className="shrink-0 text-[10.5px] font-bold text-[#D8B159]">
+                    <span className="shrink-0 text-[10px] font-bold text-[#D8B159]">
                       {isAr ? "دليل في 30 ثانية" : "30-Second Guide"}
                     </span>
                   </div>
-                  <div className="mt-2.5 grid grid-cols-2 gap-2">
+                  <div className="mt-2 grid grid-cols-2 gap-2">
                     <button
                       type="button"
+                      tabIndex={heroPassThrough ? -1 : undefined}
                       onClick={() => openJourneyModal("B2C")}
-                      className="flex min-h-[46px] cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#D8B159]/45 bg-[#15120B] px-3 text-xs font-bold text-[#F7F4EC] transition-all hover:border-[#D8B159] hover:bg-[#D8B159] hover:text-[#050504] active:scale-[0.97]"
+                      className="flex min-h-[42px] cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-[#D8B159]/45 bg-[#15120B] px-2.5 text-xs font-bold text-[#F7F4EC] transition-all hover:border-[#D8B159] hover:bg-[#D8B159] hover:text-[#050504] active:scale-[0.97]"
                     >
                       <User className="h-3.5 w-3.5 text-[#D8B159]" aria-hidden="true" />
                       <span>{isAr ? "الأفراد" : "Individuals (B2C)"}</span>
                     </button>
                     <button
                       type="button"
+                      tabIndex={heroPassThrough ? -1 : undefined}
                       onClick={() => openJourneyModal("B2B")}
-                      className="flex min-h-[46px] cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#D8B159]/45 bg-[#15120B] px-3 text-xs font-bold text-[#F7F4EC] transition-all hover:border-[#D8B159] hover:bg-[#D8B159] hover:text-[#050504] active:scale-[0.97]"
+                      className="flex min-h-[42px] cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-[#D8B159]/45 bg-[#15120B] px-2.5 text-xs font-bold text-[#F7F4EC] transition-all hover:border-[#D8B159] hover:bg-[#D8B159] hover:text-[#050504] active:scale-[0.97]"
                     >
                       <Building2 className="h-3.5 w-3.5 text-[#D8B159]" aria-hidden="true" />
                       <span>{isAr ? "الشركات" : "Businesses (B2B)"}</span>
@@ -582,21 +568,23 @@ export function ElenaHeroCollage() {
                 </motion.div>
               </div>
 
-              {/* Right-Edge Minimal Micro-Labels (Preserved Exact on Desktop) */}
+              {/* Right-Edge Minimal Micro-Labels (Visible on Desktop + Compact Parity Cue on Mobile) */}
               <motion.div
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.55, delay: 0.34, ease: HERO_EASE }}
-                className="hidden flex-col items-start gap-2.5 lg:flex lg:items-end"
+                className="flex flex-row flex-wrap items-center justify-between gap-2 lg:flex-col lg:items-end lg:gap-2.5"
               >
-                <span className="rounded-full border border-[#2A2518] bg-[#0B0A08]/80 px-4 py-1.5 text-xs font-semibold tracking-[0.06em] text-[#F7F4EC] backdrop-blur-md">
-                  {isAr ? "الأفراد والشركات" : "Individuals & Businesses"}
-                </span>
-                <span className="rounded-full border border-[#D8B159]/45 bg-[#16130C]/90 px-4 py-1.5 text-xs font-semibold tracking-[0.06em] text-[#D8B159] backdrop-blur-md">
-                  {isAr ? "تفاصيل خدمة واضحة ومكتوبة" : "Clear, Written Service Terms"}
-                </span>
+                <div className="flex flex-wrap items-center gap-1.5 lg:flex-col lg:items-end lg:gap-2.5">
+                  <span className="rounded-full border border-[#2A2518] bg-[#0B0A08]/80 px-3 py-1 text-[10.5px] font-semibold tracking-[0.04em] text-[#F7F4EC] backdrop-blur-md lg:px-4 lg:py-1.5 lg:text-xs lg:tracking-[0.06em]">
+                    {isAr ? "الأفراد والشركات" : "Individuals & Businesses"}
+                  </span>
+                  <span className="hidden rounded-full border border-[#D8B159]/45 bg-[#16130C]/90 px-4 py-1.5 text-xs font-semibold tracking-[0.06em] text-[#D8B159] backdrop-blur-md sm:inline-block">
+                    {isAr ? "تفاصيل خدمة واضحة ومكتوبة" : "Clear, Written Service Terms"}
+                  </span>
+                </div>
                 {!isReduced && (
-                  <span className="mt-2 hidden items-center gap-1.5 text-xs font-medium text-[#E6D3A3] lg:inline-flex">
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#E6D3A3] lg:mt-2 lg:text-xs">
                     <motion.span
                       aria-hidden="true"
                       animate={{ y: [0, 4, 0] }}
@@ -616,141 +604,77 @@ export function ElenaHeroCollage() {
         </div>
       </div>
 
-      {/* Mobile (< 1024px) App-Like Horizontal Snap-Swipe Showcase Carousel (& Reduced-Motion Desktop Grid) */}
-      <div
-        className={
-          isReduced
-            ? "mx-auto max-w-[90rem] px-4 py-8 sm:px-6 lg:px-10"
-            : "mx-auto max-w-[90rem] px-4 py-7 sm:px-6 lg:hidden"
-        }
-      >
-        <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2">
-          <p className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.06em] text-[#D8B159] mm-tabular">
-            <span
-              className="h-1.5 w-1.5 rounded-full bg-[#D8B159]"
-              aria-hidden="true"
-            />
-            <span>
-              <span dir="ltr" className="inline-block">01–04</span>{" "}
-              | {isAr ? "خيارات التمويل" : "Selected Financing Options"}
-            </span>
-          </p>
-          <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#E6D3A3] lg:hidden">
-            <span>{isAr ? "اسحب" : "Swipe to explore"}</span>
-            <ArrowRight className="h-3 w-3 text-[#D8B159] rtl:rotate-180" aria-hidden="true" />
-          </span>
-          <p className="hidden text-xs font-medium text-[#E6D3A3] lg:block">
-            {isAr
-              ? "اختار نوع التمويل عشان تعرف تفاصيله والورق المطلوب."
-              : "Select an option to explore its details and requirements."}
-          </p>
-        </div>
-        <p className="mb-3 text-xs font-medium text-[#E6D3A3]/85 lg:hidden">
-          {isAr
-            ? "اختار نوع التمويل عشان تعرف تفاصيله والورق المطلوب."
-            : "Select an option to explore its details and requirements."}
-        </p>
-
-        {/* Snap-Swipe Horizontal Carousel on Mobile (< 1024px) */}
-        <div
-          ref={carouselRef}
-          onScroll={handleCarouselScroll}
-          className={
-            isReduced
-              ? "flex snap-x snap-mandatory gap-3.5 overflow-x-auto pb-3 atelier-no-scrollbar lg:grid lg:grid-cols-2 lg:overflow-visible lg:pb-0"
-              : "flex snap-x snap-mandatory gap-3.5 overflow-x-auto pb-3 atelier-no-scrollbar"
-          }
-        >
-          {QUADRANTS.map((q, idx) => (
-            <button
-              key={q.caseId}
-              ref={(el) => {
-                slideRefs.current[idx] = el;
-              }}
-              type="button"
-              onClick={() => openCaseModal(q.caseId)}
-              className={`group relative aspect-[16/11] w-[84vw] max-w-[340px] shrink-0 snap-center cursor-pointer overflow-hidden rounded-2xl border border-[#2A2518] bg-[#12100C] text-start transition-all duration-300 hover:border-[#D8B159] hover:shadow-[0_12px_34px_rgba(216,177,89,0.2)] active:scale-[0.985] ${
-                isReduced ? "lg:aspect-[16/10] lg:w-auto lg:max-w-none" : ""
-              }`}
-            >
-              <Image
-                src={q.image}
-                alt={q.alt[lang]}
-                fill
-                sizes="(max-width: 1024px) 84vw, 48vw"
-                className="object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#050504]/90 via-[#050504]/18 to-transparent" />
+      {/* Reduced-Motion Fallback Showcase Grid (Only Rendered When prefers-reduced-motion Is Active) */}
+      {isReduced && (
+        <div className="mx-auto max-w-[90rem] px-4 py-8 sm:px-6 lg:px-10">
+          <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2">
+            <p className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.06em] text-[#D8B159] mm-tabular">
               <span
+                className="h-1.5 w-1.5 rounded-full bg-[#D8B159]"
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-8 top-0 h-[1px] bg-gradient-to-r from-transparent via-[#D8B159]/80 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
               />
-              <span className="absolute top-3 start-3 rounded-full border border-[#D8B159]/35 bg-[#050504]/75 px-2.5 py-0.5 text-[11px] font-bold tracking-[0.14em] text-[#E6D3A3] backdrop-blur-sm mm-tabular">
-                {q.num}
+              <span>
+                <span dir="ltr" className="inline-block">01–04</span>{" "}
+                | {isAr ? "خيارات التمويل" : "Selected Financing Options"}
               </span>
-              <div className="absolute inset-x-3.5 bottom-3.5 flex items-end justify-between gap-2">
-                <div>
-                  <span className="inline-block rounded-full border border-[#D8B159]/45 bg-[#050504]/85 px-2.5 py-1 text-[10.5px] font-bold tracking-[0.1em] text-[#D8B159]">
-                    {q.tag[lang]}
-                  </span>
-                  <p className="mt-1 text-xs font-semibold text-[#F7F4EC] mm-tabular">
-                    {q.bracket[lang]}
-                  </p>
-                </div>
-                <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#D8B159]/45 bg-[#050504]/85 text-[#F7F4EC] transition-all duration-300 group-hover:border-[#D8B159] group-hover:bg-[#D8B159] group-hover:text-[#050504] group-hover:shadow-[0_0_16px_rgba(216,177,89,0.4)]">
-                  <ArrowUpRight
-                    className={`h-4 w-4 transition-transform duration-300 ${
-                      isAr
-                        ? "-scale-x-100 group-hover:-translate-x-0.5 group-hover:-translate-y-0.5"
-                        : "group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                    }`}
-                    aria-hidden="true"
-                  />
-                </span>
-              </div>
-            </button>
-          ))}
-        </div>
-
-        {/* Live Interactive 01 / 04 Dot Pagination Indicator (< 1024px) */}
-        <div className="mt-2 flex items-center justify-between gap-3 lg:hidden">
-          <div
-            role="tablist"
-            aria-label={isAr ? "مؤشر الشرائح" : "Track slides"}
-            className="flex items-center gap-1"
-          >
-            {QUADRANTS.map((q, idx) => {
-              const isCurrent = activeSlide === idx;
-              return (
-                <button
-                  key={q.caseId}
-                  type="button"
-                  role="tab"
-                  aria-selected={isCurrent}
-                  aria-label={`${q.num} ${q.tag[lang]}`}
-                  onClick={() => scrollToSlide(idx)}
-                  className="flex min-h-[36px] min-w-[28px] cursor-pointer items-center justify-center"
-                >
-                  <span
-                    className={`block h-2 rounded-full transition-all duration-300 ${
-                      isCurrent
-                        ? "w-7 bg-[#D8B159]"
-                        : "w-2 bg-[#E6D3A3]/30 hover:bg-[#E6D3A3]/55"
-                    }`}
-                  />
-                </button>
-              );
-            })}
+            </p>
+            <p className="text-xs font-medium text-[#E6D3A3]">
+              {isAr
+                ? "اختار نوع التمويل عشان تعرف تفاصيله والورق المطلوب."
+                : "Select an option to explore its details and requirements."}
+            </p>
           </div>
 
-          <span
-            dir="ltr"
-            className="tabular-nums-clean rounded-full border border-[#D8B159]/35 bg-[#12100C] px-3 py-1 text-[11px] font-bold text-[#D8B159]"
+          <div
+            ref={carouselRef}
+            onScroll={handleCarouselScroll}
+            className="grid grid-cols-2 gap-3 lg:gap-4"
           >
-            0{activeSlide + 1} / 0{QUADRANTS.length}
+            {QUADRANTS.map((q, idx) => (
+              <button
+                key={q.caseId}
+                ref={(el) => {
+                  slideRefs.current[idx] = el;
+                }}
+                type="button"
+                onClick={() => openCaseModal(q.caseId)}
+                className="group relative aspect-[16/11] cursor-pointer overflow-hidden rounded-2xl border border-[#2A2518] bg-[#12100C] text-start transition-all duration-300 hover:border-[#D8B159] hover:shadow-[0_12px_34px_rgba(216,177,89,0.2)] active:scale-[0.985]"
+              >
+                <Image
+                  src={q.image}
+                  alt={q.alt[lang]}
+                  fill
+                  sizes="48vw"
+                  className="object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#050504]/90 via-[#050504]/18 to-transparent" />
+                <span className="absolute top-3 start-3 rounded-full border border-[#D8B159]/35 bg-[#050504]/75 px-2.5 py-0.5 text-[11px] font-bold tracking-[0.14em] text-[#E6D3A3] backdrop-blur-sm mm-tabular">
+                  {q.num}
+                </span>
+                <div className="absolute inset-x-3.5 bottom-3.5 flex items-end justify-between gap-2">
+                  <div>
+                    <span className="inline-block rounded-full border border-[#D8B159]/45 bg-[#050504]/85 px-2.5 py-1 text-[10.5px] font-bold tracking-[0.06em] text-[#D8B159]">
+                      {q.tag[lang]}
+                    </span>
+                    <p className="mt-1 text-xs font-semibold text-[#F7F4EC] mm-tabular">
+                      {q.bracket[lang]}
+                    </p>
+                  </div>
+                  <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#D8B159]/45 bg-[#050504]/85 text-[#F7F4EC]">
+                    <ArrowUpRight
+                      className={`h-4 w-4 ${isAr ? "-scale-x-100" : ""}`}
+                      aria-hidden="true"
+                    />
+                  </span>
+                </div>
+              </button>
+            ))}
+          </div>
+          <span className="sr-only">
+            {activeSlide + 1} / {QUADRANTS.length}
           </span>
         </div>
-      </div>
+      )}
     </section>
   );
 }

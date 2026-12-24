@@ -209,7 +209,7 @@ export function OriginalClarityJourney() {
           {/* Right 4 Sculpted Architectural Stage Cards */}
           <div className="space-y-6 lg:col-span-7">
             {/* Compact Sticky Mobile Stage Progress Pill Bar (< 1024px) */}
-            <div className="sticky top-[74px] z-30 lg:hidden">
+            <div className="sticky top-[112px] z-30 lg:hidden">
               <div className="flex items-center justify-between gap-2 rounded-2xl border border-[#D8B159]/38 bg-[#090806]/94 px-3 py-2 shadow-[0_14px_34px_rgba(0,0,0,0.72)] backdrop-blur-xl">
                 <span className="text-[11px] font-bold tracking-[0.04em] text-[#E6D3A3]">
                   {isAr ? "مراحل تجهيز الطلب" : "Application Progress"}
@@ -250,7 +250,7 @@ export function OriginalClarityJourney() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.16 }}
                   transition={{ duration: 0.5, ease: JOURNEY_EASE }}
-                  className={`atelier-card-sheen group relative scroll-mt-36 overflow-hidden rounded-[26px] border p-6 transition-all duration-500 sm:p-8 ${
+                  className={`atelier-card-sheen group relative scroll-mt-44 overflow-hidden rounded-[26px] border p-6 transition-all duration-500 sm:p-8 lg:scroll-mt-36 ${
                     isCurrent
                       ? "border-[#D8B159]/72 bg-[#060605]/76 shadow-[0_24px_65px_rgba(0,0,0,0.48),0_0_28px_rgba(216,177,89,0.12)]"
                       : "border-[#F5F1E6]/14 bg-[#060605]/42 hover:border-[#D8B159]/42 hover:bg-[#060605]/58"

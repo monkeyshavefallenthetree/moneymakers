@@ -358,16 +358,16 @@ export default function FinancingSolutionsPage() {
             </p>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
             {filteredPersonas.map((persona) => (
               <div
                 key={persona.id}
-                className="flex flex-col justify-between rounded-2xl border border-[#544117]/20 bg-[#F4EFE6] p-6 shadow-[0_12px_32px_rgba(6,6,5,0.06)] transition-all hover:border-[#0B0A08]/45"
+                className="flex flex-col justify-between rounded-2xl border border-[#544117]/20 bg-[#F4EFE6] p-4 shadow-[0_12px_32px_rgba(6,6,5,0.06)] transition-all hover:border-[#0B0A08]/45 sm:p-6"
               >
                 <div>
-                  <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center justify-between gap-1.5">
                     <span
-                      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold ${
+                      className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-bold sm:gap-1.5 sm:px-3 sm:py-1 sm:text-[11px] ${
                         persona.segment === "B2C"
                           ? "bg-[#0B0A08] text-[#F5F1E6]"
                           : "border border-[#D8B159]/50 bg-[#16130C] text-[#D8B159]"
@@ -388,31 +388,31 @@ export default function FinancingSolutionsPage() {
                             : "B2B"}
                       </span>
                     </span>
-                    <span className="font-serif italic text-xl font-semibold text-[#544117]">
+                    <span className="font-serif italic text-lg font-semibold text-[#544117] sm:text-xl">
                       {persona.number}
                     </span>
                   </div>
 
-                  <h3 className="mt-4 text-lg font-bold text-[#0B0A08]">
+                  <h3 className="mt-3 text-sm font-bold leading-snug text-[#0B0A08] sm:mt-4 sm:text-lg">
                     {persona.title[lang]}
                   </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-[#403314] sm:text-sm">
+                  <p className="mt-1.5 text-[11px] leading-relaxed text-[#403314] sm:mt-2 sm:text-sm">
                     {persona.need[lang]}
                   </p>
                 </div>
 
-                <div className="mt-5 border-t border-[#544117]/15 pt-4">
+                <div className="mt-4 border-t border-[#544117]/15 pt-3 sm:mt-5 sm:pt-4">
                   <button
                     type="button"
                     onClick={() => openChecklistById(persona.specialtyId)}
-                    className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 text-xs font-bold text-[#0B0A08] transition-colors hover:text-[#544117]"
+                    className="inline-flex min-h-[40px] cursor-pointer items-center gap-1 text-start text-[11px] font-bold text-[#0B0A08] transition-colors hover:text-[#544117] sm:min-h-[44px] sm:gap-1.5 sm:text-xs"
                   >
                     <span>
                       {lang === "ar"
                         ? "عرض قائمة المستندات المناسبة"
                         : "Open Matched Checklist"}
                     </span>
-                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   </button>
                 </div>
               </div>

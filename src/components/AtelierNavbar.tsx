@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
@@ -72,6 +72,7 @@ export function AtelierNavbar() {
   const [hoveredHref, setHoveredHref] = useState<string | null>(null);
   const [globeHovered, setGlobeHovered] = useState(false);
   const [globeClicks, setGlobeClicks] = useState(0);
+  const mobileTabRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
 
   useEffect(() => {
     const onScroll = () => {
@@ -86,6 +87,18 @@ export function AtelierNavbar() {
     setMobileMenuOpen(false);
     setHoveredHref(null);
   }, [pathname, setMobileMenuOpen]);
+
+  useEffect(() => {
+    if (typeof window === "undefined" || window.innerWidth >= 1024) return;
+    const activeTab = mobileTabRefs.current[pathname];
+    if (activeTab) {
+      activeTab.scrollIntoView({
+        behavior: "smooth",
+        inline: "center",
+        block: "nearest",
+      });
+    }
+  }, [pathname, lang]);
 
   useEffect(() => {
     if (!mobileMenuOpen) return;
@@ -136,19 +149,19 @@ export function AtelierNavbar() {
         initial={{ opacity: 0, y: -14 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.55, ease: LUXURY_EASE }}
-        className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4"
+        className="fixed inset-x-0 top-0 z-50 px-3 pt-2.5 sm:px-6 sm:pt-4"
       >
         <div
-          className={`relative mx-auto flex items-center justify-between gap-2 rounded-full border px-3 py-2 transition-[max-width,background-color,border-color,box-shadow,padding] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:px-5 sm:py-2.5 ${
+          className={`relative mx-auto flex flex-col rounded-[26px] border transition-[max-width,background-color,border-color,box-shadow,padding] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] lg:rounded-full ${
             scrolled
-              ? "max-w-[1220px] border-[#D8B159]/42 bg-[#060605]/92 shadow-[0_20px_56px_rgba(0,0,0,0.78),0_0_28px_rgba(216,177,89,0.12)] backdrop-blur-2xl"
-              : "max-w-[1380px] border-[#F5F1E6]/12 bg-[#0D0C09]/68 shadow-[0_12px_36px_rgba(0,0,0,0.42)] backdrop-blur-md"
+              ? "max-w-[1220px] border-[#D8B159]/42 bg-[#060605]/94 shadow-[0_20px_56px_rgba(0,0,0,0.78),0_0_28px_rgba(216,177,89,0.12)] backdrop-blur-2xl"
+              : "max-w-[1380px] border-[#F5F1E6]/12 bg-[#0D0C09]/76 shadow-[0_12px_36px_rgba(0,0,0,0.42)] backdrop-blur-md"
           }`}
         >
           {/* Clipped 1px Specular Champagne-Gold Rim Light Beam */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 overflow-hidden rounded-full"
+            className="pointer-events-none absolute inset-0 overflow-hidden rounded-[26px] lg:rounded-full"
           >
             <span
               className={`atelier-specular-beam absolute inset-x-10 top-0 h-[1px] bg-gradient-to-r from-transparent via-[#D8B159]/70 to-transparent transition-opacity duration-500 ${
@@ -156,6 +169,9 @@ export function AtelierNavbar() {
               }`}
             />
           </div>
+
+          {/* Primary Top Row (Exact Desktop Row + Mobile Brand/Controls) */}
+          <div className="relative z-10 flex items-center justify-between gap-2 px-3 py-2 sm:px-5 sm:py-2.5">
 
           {/* Brand Lockup */}
           <Link
@@ -338,6 +354,52 @@ export function AtelierNavbar() {
               />
             </motion.button>
           </div>
+          </div>
+
+          {/* Mobile (< 1024px) Integrated Desktop-Parity Horizontal 6-Tab Liquid-Gold Nav Strip */}
+          <LayoutGroup id={`atelier-mobile-strip-${lang}`}>
+            <nav
+              aria-label={isAr ? "شريط التنقل الرئيسي" : "Primary navigation tabs"}
+              className="atelier-no-scrollbar relative z-10 flex items-center gap-0.5 overflow-x-auto border-t border-[#D8B159]/18 px-3 py-1.5 [mask-image:linear-gradient(to_right,transparent,black_12px,black_calc(100%-12px),transparent)] lg:hidden"
+            >
+              {NAV_LINKS.map((item) => {
+                const active = pathname === item.href;
+                return (
+                  <Link
+                    key={item.href}
+                    ref={(el) => {
+                      mobileTabRefs.current[item.href] = el;
+                    }}
+                    href={item.href}
+                    aria-current={active ? "page" : undefined}
+                    className={`relative shrink-0 whitespace-nowrap rounded-full px-2.5 py-1.5 text-[10.5px] font-semibold tracking-[0.02em] transition-colors ${
+                      active
+                        ? "text-[#E6D3A3]"
+                        : "text-[#F5F1E6]/75 hover:text-[#F5F1E6]"
+                    }`}
+                  >
+                    {active && (
+                      <motion.span
+                        layoutId="atelier-mobile-tab-pill"
+                        aria-hidden="true"
+                        transition={TAB_SPRING}
+                        className="pointer-events-none absolute inset-0 rounded-full border border-[#D8B159]/40 bg-gradient-to-b from-[#D8B159]/22 to-[#D8B159]/8 shadow-[inset_0_1px_0_rgba(230,211,163,0.3)]"
+                      />
+                    )}
+                    <span className="relative z-10 inline-flex items-center gap-1.5">
+                      {active && (
+                        <span
+                          aria-hidden="true"
+                          className="atelier-beacon-pulse h-1.5 w-1.5 shrink-0 rounded-full bg-[#D8B159]"
+                        />
+                      )}
+                      <span>{item[lang]}</span>
+                    </span>
+                  </Link>
+                );
+              })}
+            </nav>
+          </LayoutGroup>
         </div>
 
         {/* Animated Full-Craft Mobile Menu Sheet (< 1024px) */}
@@ -352,7 +414,7 @@ export function AtelierNavbar() {
               data-lenis-prevent=""
               data-lenis-prevent-wheel=""
               data-lenis-prevent-touch=""
-              className="relative mx-auto mt-2.5 max-h-[calc(100dvh-5.5rem)] max-w-[1380px] atelier-modal-scroll rounded-[28px] border border-[#D8B159]/40 bg-[#0D0C09]/98 p-4 shadow-[0_28px_80px_rgba(0,0,0,0.92)] backdrop-blur-2xl lg:hidden"
+              className="relative mx-auto mt-2.5 max-h-[calc(100dvh-7.75rem)] max-w-[1380px] atelier-modal-scroll rounded-[28px] border border-[#D8B159]/40 bg-[#0D0C09]/98 p-4 shadow-[0_28px_80px_rgba(0,0,0,0.92)] backdrop-blur-2xl lg:hidden"
             >
               <span
                 aria-hidden="true"
