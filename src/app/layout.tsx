@@ -11,6 +11,13 @@ import { MobileConciergeDock } from "@/components/MobileConciergeDock";
 import { AtelierCaseModal } from "@/components/AtelierCaseModal";
 import { AtelierCallbackModal } from "@/components/AtelierCallbackModal";
 import { GuidedJourneyModal } from "@/components/GuidedJourneyModal";
+import {
+  CORE_KEYWORDS,
+  DEFAULT_OG_IMAGE,
+  GLOBAL_GRAPH_JSONLD,
+  SITE_NAME,
+  SITE_URL,
+} from "@/lib/seo";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -42,38 +49,50 @@ const cairo = Cairo({
 });
 
 export const metadata: Metadata = {
-  title: "Money Makers Egypt | Bank Financing, Made Clearer.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "Money Makers Egypt | Bank Financing, Made Clearer.",
+    template: "%s | Money Makers Egypt",
+  },
   description:
-    "Money Makers Egypt is an independent financing facilitation company helping individuals and businesses understand relevant bank financing options, prepare their applications and follow up with banks.",
+    "Independent bank financing facilitation in Greater Cairo for individuals (B2C) and businesses (B2B): eligibility review, document prep & bank follow-up.",
+  applicationName: SITE_NAME,
+  keywords: CORE_KEYWORDS,
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
+  category: "Finance",
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   openGraph: {
     title: "Money Makers Egypt | Bank Financing, Made Clearer.",
     description:
       "Your Needs. The Right Financing Options. Independent bank financing facilitation for individuals and businesses in Greater Cairo, Egypt.",
+    url: `${SITE_URL}/`,
+    siteName: SITE_NAME,
     type: "website",
     locale: "en_EG",
-    images: [
-      {
-        url: "/images/money-makers-logo.png",
-        width: 1024,
-        height: 535,
-        alt: "Money Makers — Finance Consultant",
-      },
-    ],
+    alternateLocale: ["ar_EG"],
+    images: [DEFAULT_OG_IMAGE],
   },
-};
-
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "FinancialService",
-  name: "Money Makers Egypt",
-  description:
-    "Independent bank-loan facilitation and documentation advisory partner in Cairo, Egypt serving B2C individuals and B2B companies. Not a bank or direct lender.",
-  areaServed: "EG",
-  email: "info@moneymakerseg.com",
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Cairo",
-    addressCountry: "EG",
+  twitter: {
+    card: "summary_large_image",
+    title: "Money Makers Egypt | Bank Financing, Made Clearer.",
+    description:
+      "Independent bank financing facilitation for individuals (B2C) and businesses (B2B) in Greater Cairo, Egypt.",
+    images: [DEFAULT_OG_IMAGE.url],
   },
 };
 
@@ -92,7 +111,7 @@ export default function RootLayout({
       <body className="min-h-screen bg-[#060605] text-[#F5F1E6] antialiased">
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(GLOBAL_GRAPH_JSONLD) }}
         />
         <AtelierProvider>
           <MotionProvider>

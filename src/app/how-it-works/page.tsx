@@ -1,13 +1,24 @@
 import type { Metadata } from "next";
 import { FOUR_STEPS, MANDATORY_FAQS } from "@/data/howItWorksData";
 import { HowItWorksView } from "@/components/pages/HowItWorksView";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "How It Works — 4-Step Journey & Document Checklist | Money Makers Egypt",
+export const metadata: Metadata = buildPageMetadata({
+  title: "How It Works — 4-Step Financing Process, Checklist & FAQs",
   description:
-    "Understand Money Makers' 4-step loan facilitation process in Egypt, test your document readiness across 7 profiles, review 5 common mistakes & myths, and read official FAQs.",
-  alternates: { canonical: "/how-it-works" },
-};
+    "See our 4-step Egyptian bank financing process: consultation & written scope, document checklist by profile, bank submission & follow-up until decision.",
+  path: "/how-it-works",
+  keywords: [
+    "how bank financing works in Egypt",
+    "bank loan document checklist Egypt",
+    "self-employed loan documents Egypt",
+    "salaried employee loan requirements Egypt",
+    "SME financing document checklist Egypt",
+    "خطوات التقديم على قرض بنكي مصر",
+    "الأوراق المطلوبة للقرض الشخصي مصر",
+    "أوراق تمويل أصحاب المهن الحرة",
+  ],
+});
 
 const HOWTO_JSONLD = {
   "@context": "https://schema.org",
@@ -34,19 +45,10 @@ const FAQ_JSONLD = {
   })),
 };
 
-const BREADCRUMB_JSONLD = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: "https://moneymakerseg.com/" },
-    {
-      "@type": "ListItem",
-      position: 2,
-      name: "How It Works",
-      item: "https://moneymakerseg.com/how-it-works",
-    },
-  ],
-};
+const BREADCRUMB_JSONLD = buildBreadcrumbJsonLd([
+  { name: "Home", path: "/" },
+  { name: "How It Works", path: "/how-it-works" },
+]);
 
 export default function HowItWorksPage() {
   return (
