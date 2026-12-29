@@ -1,9 +1,9 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Globe, Mail, MapPin, ShieldCheck } from "lucide-react";
-import { BrandMark } from "@/components/BrandMark";
 import { SITE_EMAILS } from "@/data/atelierData";
 import { useAtelier } from "@/context/AtelierContext";
 
@@ -25,18 +25,22 @@ export function OriginalFooter() {
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-10">
           {/* Brand Column */}
           <div className="lg:col-span-4">
-            <Link href="/" className="inline-flex items-center gap-3">
-              <BrandMark className="h-11 w-11" decorative />
-              <div>
-                <p className="font-atelier-sans text-base font-bold tracking-[0.16em] text-[#F5F1E6]">
-                  MONEY MAKERS
-                </p>
-                <p className="mt-1 text-xs font-medium tracking-[0.06em] text-[#D8B159]">
-                  {lang === "ar"
-                    ? "التمويل البنكي بشكل أوضح."
-                    : "Bank Financing, Made Clearer."}
-                </p>
-              </div>
+            <Link
+              href="/"
+              className="group inline-flex flex-col items-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D8B159]"
+            >
+              <Image
+                src="/images/money-makers-logo.png"
+                alt="Money Makers — Finance Consultant"
+                width={1024}
+                height={535}
+                className="h-[68px] w-auto object-contain transition-opacity duration-300 group-hover:opacity-95 sm:h-[76px]"
+              />
+              <p className="mt-2.5 text-xs font-medium tracking-[0.06em] text-[#D8B159]">
+                {lang === "ar"
+                  ? "التمويل البنكي بشكل أوضح."
+                  : "Bank Financing, Made Clearer."}
+              </p>
             </Link>
 
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-[#F5F1E6]/78">

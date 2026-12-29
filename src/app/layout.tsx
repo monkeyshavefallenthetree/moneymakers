@@ -51,6 +51,14 @@ export const metadata: Metadata = {
       "Your Needs. The Right Financing Options. Independent bank financing facilitation for individuals and businesses in Greater Cairo, Egypt.",
     type: "website",
     locale: "en_EG",
+    images: [
+      {
+        url: "/images/money-makers-logo.png",
+        width: 1024,
+        height: 535,
+        alt: "Money Makers — Finance Consultant",
+      },
+    ],
   },
 };
 

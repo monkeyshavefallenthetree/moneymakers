@@ -11,6 +11,7 @@ import {
   Compass,
   User,
 } from "lucide-react";
+import { BrandMark } from "@/components/BrandMark";
 import { useAtelier } from "@/context/AtelierContext";
 
 const HERO_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
@@ -355,16 +356,14 @@ export function ElenaHeroCollage() {
                   ))}
                 </div>
 
-                {/* Minimal Circular MM Crest Seated Inside the 4-Corner Gap Once Hero Dissolves */}
+                {/* Official Gold Monogram Crest Seated Inside the 4-Corner Gap Once Hero Dissolves */}
                 <div
                   ref={crestRef}
                   data-elena-crest=""
                   aria-hidden="true"
-                  className="pointer-events-none absolute top-1/2 left-1/2 z-20 flex h-[44px] w-[44px] items-center justify-center rounded-full border border-[#D8B159]/55 bg-[#050504] shadow-[0_0_0_4px_#050504,0_10px_28px_rgba(0,0,0,0.85)] will-change-transform lg:h-[52px] lg:w-[52px] lg:shadow-[0_0_0_5px_#050504,0_10px_28px_rgba(0,0,0,0.85)]"
+                  className="pointer-events-none absolute top-1/2 left-1/2 z-20 flex h-[48px] w-[48px] items-center justify-center rounded-full border border-[#D8B159]/60 bg-[#050504] shadow-[0_0_0_4px_#050504,0_10px_28px_rgba(0,0,0,0.85)] will-change-transform lg:h-[56px] lg:w-[56px] lg:shadow-[0_0_0_5px_#050504,0_10px_28px_rgba(0,0,0,0.85)]"
                 >
-                  <span className="font-display text-[11px] font-extrabold tracking-[0.14em] text-[#D8B159] lg:text-xs">
-                    MM
-                  </span>
+                  <BrandMark framed={false} className="h-7 w-7 lg:h-8 lg:w-8" decorative />
                 </div>
               </div>
             </div>
